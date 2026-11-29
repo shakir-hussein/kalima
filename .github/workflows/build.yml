@@ -37,7 +37,7 @@ jobs:
       - name: Validate word packs
         run: node tools/validate-data.js
       - name: Set update URL
-        run: node -e "const f='www/config.js';const fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/updateUrl:\s*\"[^\"]*\"/,'updateUrl: \"'+process.env.UPDATE_URL.toLowerCase()+'\"'))"
+        run: node tools/set-update-url.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: www }
@@ -54,7 +54,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm install
       - name: Set update URL
-        run: node -e "const f='www/config.js';const fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/updateUrl:\s*\"[^\"]*\"/,'updateUrl: \"'+process.env.UPDATE_URL.toLowerCase()+'\"'))"
+        run: node tools/set-update-url.js
       - name: Create Android project
         run: |
           npx cap add android
@@ -82,7 +82,7 @@ jobs:
       - run: npm install
       - name: Set update URL
         shell: bash
-        run: node -e "const f='www/config.js';const fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/updateUrl:\s*\"[^\"]*\"/,'updateUrl: \"'+process.env.UPDATE_URL.toLowerCase()+'\"'))"
+        run: node tools/set-update-url.js
       - name: Build Windows app
         run: npx electron-builder --win --publish never
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
