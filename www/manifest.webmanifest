@@ -1,0 +1,15 @@
+{
+  "name": "كلمة — Kalima English",
+  "short_name": "Kalima",
+  "description": "تعلّم الإنجليزية الأمريكية: كلمات، برمجة، محادثات، تركيب الجملة — برمجة وتصميم المهندس شاكر حسين (أبو راشد)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#2446d8",
+  "theme_color": "#2446d8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

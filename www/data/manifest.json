@@ -1,0 +1,34 @@
+{
+ "app": "kalima",
+ "updated": "2026-11-29",
+ "packs": [
+  {
+   "id": "general",
+   "title": "الكلمات العامة",
+   "file": "general.json",
+   "version": 1,
+   "count": 2847
+  },
+  {
+   "id": "tech",
+   "title": "البرمجة وهندسة البرمجيات",
+   "file": "tech.json",
+   "version": 1,
+   "count": 418
+  },
+  {
+   "id": "conv",
+   "title": "المحادثات",
+   "file": "conv.json",
+   "version": 1,
+   "count": 177
+  },
+  {
+   "id": "grammar",
+   "title": "تركيب الجملة",
+   "file": "grammar.json",
+   "version": 1,
+   "count": 18
+  }
+ ]
+}

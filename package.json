@@ -1,0 +1,39 @@
+{
+  "name": "kalima-english",
+  "version": "2.0.0",
+  "description": "كلمة — تعلّم الإنجليزية الأمريكية | Kalima English. برمجة وتصميم المهندس شاكر حسين (أبو راشد)",
+  "author": {
+    "name": "Eng. Shakir Hussein (Abu Rashid) — المهندس شاكر حسين (أبو راشد)",
+    "email": "shukomn@gmail.com"
+  },
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "scripts": {
+    "serve": "npx serve www",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "desktop": "electron .",
+    "desktop:win": "electron-builder --win portable nsis",
+    "data": "node tools/validate-data.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor-community/text-to-speech": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.aburashid.kalima",
+    "productName": "Kalima English",
+    "copyright": "Eng. Shakir Hussein (Abu Rashid) — 0550155368 — shukomn@gmail.com",
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": { "icon": "electron/icon.png", "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Kalima English" },
+    "directories": { "output": "dist" }
+  }
+}

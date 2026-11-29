@@ -1,0 +1,6 @@
+{
+  "appId": "com.aburashid.kalima",
+  "appName": "Kalima English",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
