@@ -39,6 +39,7 @@ main{max-width:900px;margin:-92px auto 0;padding:0 max(4vw,12px) 30px}
 .tabs{display:flex;gap:6px;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 10px 30px rgba(20,30,90,.12);position:relative;z-index:2;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:1 0 auto;border-radius:12px;padding:8px 14px;font-weight:500;color:var(--mute);white-space:nowrap}
 .tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.tabs .bi{font-size:11px}
 .view{display:none;margin-top:16px}.view.on{display:block}
 .card{background:var(--card);border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(20,30,90,.08)}
 .seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
@@ -92,6 +93,8 @@ main{max-width:900px;margin:-92px auto 0;padding:0 max(4vw,12px) 30px}
 .bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:10px}
 .tok{background:var(--soft);border-radius:12px;padding:6px 14px;font-family:Fraunces,serif;font-size:18px;min-height:40px}
 .build .tok{background:var(--blue);color:#fff}
+.build.rtl,.bank.rtl{direction:rtl}.tok.ar{font-family:"Readex Pro",sans-serif;font-size:18px}
+.bi{display:block;font-size:11px;font-weight:400;opacity:.75;direction:ltr;line-height:1.2;font-family:"Readex Pro",sans-serif}
 .q{padding:clamp(20px,4vw,36px);text-align:center}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .opts button{background:var(--soft);border-radius:16px;padding:14px;font-size:18px;font-weight:500;border:2px solid transparent}
@@ -117,39 +120,39 @@ footer a{color:inherit}
 <header class="top">
   <div class="row">
     <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="24" height="26" rx="5" fill="#fff" opacity=".35" transform="rotate(-8 19 22)"/><rect x="10" y="6" width="24" height="26" rx="5" fill="#fff"/><text x="22" y="25" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="16" fill="#2446d8">Aa</text><circle cx="31" cy="8" r="4" fill="#ff6b4a"/></svg>كلمة <span class="en" style="font-size:15px;opacity:.8">Kalima English</span></div>
-    <div class="pill" id="upd">جارٍ التحميل…</div>
+    <div class="pill" id="upd">جارٍ التحميل… · Loading…</div>
   </div>
-  <h1 id="hello">برنامج مكثّف لتعلّم الإنجليزية الأمريكية</h1>
-  <p id="sub">كلمات عامة، مصطلحات البرمجة وهندسة البرمجيات، محادثات، وتركيب الجملة.</p>
+  <h1 id="hello">برنامج مكثّف لتعلّم الإنجليزية الأمريكية</h1><div class="en" id="helloEn" style="max-width:900px;margin:4px auto 0;font-size:18px;opacity:.9">An intensive American English course</div>
+  <p id="sub">كلمات عامة، مصطلحات البرمجة وهندسة البرمجيات، محادثات، وتركيب الجملة.<br><span class="ltr" style="font-size:14px">General vocabulary, programming &amp; software engineering terms, conversations and sentence structure.</span></p>
 </header>
 
 <main>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-v="today" aria-selected="true">دراسة اليوم</button>
-    <button role="tab" data-v="words">الكلمات</button>
-    <button role="tab" data-v="conv">المحادثات</button>
-    <button role="tab" data-v="gram">تركيب الجملة</button>
-    <button role="tab" data-v="quiz">اختبار</button>
-    <button role="tab" data-v="set">الإعدادات</button>
+    <button role="tab" data-v="today" aria-selected="true">دراسة اليوم<span class="bi">Today</span></button>
+    <button role="tab" data-v="words">الكلمات<span class="bi">Words</span></button>
+    <button role="tab" data-v="conv">المحادثات<span class="bi">Conversations</span></button>
+    <button role="tab" data-v="gram">تركيب الجملة<span class="bi">Sentence structure</span></button>
+    <button role="tab" data-v="quiz">اختبار<span class="bi">Quiz</span></button>
+    <button role="tab" data-v="set">الإعدادات<span class="bi">Settings</span></button>
   </nav>
 
   <section class="view on" id="v-today">
     <div class="bar-top"><div class="seg" id="deckSeg"></div><span class="small" id="queueInfo"></span></div>
-    <div class="card flash" id="flash"><div class="empty">جارٍ تحميل الكلمات…</div></div>
+    <div class="card flash" id="flash"><div class="empty">جارٍ تحميل الكلمات… · Loading words…</div></div>
     <div class="stats" id="stats"></div>
   </section>
 
   <section class="view" id="v-words">
     <div class="bar-top"><div class="seg" id="deckSeg2"></div></div>
-    <div class="tools"><input id="q" type="search" placeholder="ابحث بالإنجليزي أو العربي…" autocomplete="off"></div>
+    <div class="tools"><input id="q" type="search" placeholder="ابحث بالإنجليزي أو العربي… · Search in English or Arabic" autocomplete="off"></div>
     <div class="chips" id="posChips"></div>
     <div class="chips" id="catChips"></div>
     <div class="list" id="list"></div>
-    <button class="btn more" id="moreBtn" hidden>عرض المزيد</button>
+    <button class="btn more" id="moreBtn" hidden>عرض المزيد · Show more</button>
   </section>
 
   <section class="view" id="v-conv">
-    <div class="bar-top"><div class="seg" id="convMode"><button data-m="read" class="on">قراءة واستماع</button><button data-m="practice">تدرّب (أخفِ الإنجليزي)</button></div></div>
+    <div class="bar-top"><div class="seg" id="convMode"><button data-m="read" class="on">قراءة واستماع<span class="bi">Read &amp; listen</span></button><button data-m="practice">تدرّب (أخفِ الإنجليزي)<span class="bi">Practice (hide English)</span></button></div></div>
     <div class="chips" id="convChips"></div>
     <div class="list" id="convList"></div>
   </section>
@@ -165,25 +168,25 @@ footer a{color:inherit}
 
   <section class="view" id="v-set">
     <div class="card set">
-      <label>هدف الكلمات الجديدة يومياً
+      <label>هدف الكلمات الجديدة يومياً · Daily new-word goal
         <select id="goal"><option>10</option><option>20</option><option>30</option><option>50</option><option>80</option></select>
       </label>
-      <label>مستوى البداية في الكلمات العامة
-        <select id="level"><option value="0">مبتدئ — من أول كلمة</option><option value="400">متوسط — تخطَّ أول 400 كلمة</option><option value="900">فوق المتوسط — تخطَّ أول 900</option><option value="1500">متقدم — تخطَّ أول 1500</option></select>
+      <label>مستوى البداية في الكلمات العامة · Starting level
+        <select id="level"><option value="0">مبتدئ — من أول كلمة · Beginner — from word 1</option><option value="400">متوسط — تخطَّ أول 400 كلمة · Intermediate — skip 400</option><option value="900">فوق المتوسط — تخطَّ أول 900 · Upper-intermediate — skip 900</option><option value="1500">متقدم — تخطَّ أول 1500 · Advanced — skip 1500</option></select>
       </label>
-      <p>الكلمات مرتبة حسب شيوعها في الإنجليزية الأمريكية؛ الكلمات المتخطّاة تبقى متاحة في تبويب «الكلمات» والاختبار.</p>
-      <label>سرعة النطق <span id="rateV" class="ltr"></span>
+      <p>الكلمات مرتبة حسب شيوعها في الإنجليزية الأمريكية؛ الكلمات المتخطّاة تبقى متاحة في تبويب «الكلمات» والاختبار.<br><span class="ltr">Words are ordered by frequency in American English; skipped words stay available in Words and Quiz.</span></p>
+      <label>سرعة النطق · Speech rate <span id="rateV" class="ltr"></span>
         <input id="rate" type="range" min="0.5" max="1.2" step="0.05" style="padding:0">
       </label>
-      <label>الصوت
-        <select id="voice"><option value="">تلقائي (إنجليزي أمريكي)</option></select>
+      <label>الصوت · Voice
+        <select id="voice"><option value="">تلقائي (إنجليزي أمريكي) · Auto (US English)</option></select>
       </label>
       <div>
-        <b>التحديثات من الإنترنت</b>
+        <b>التحديثات من الإنترنت · Online updates</b>
         <p id="updInfo" style="margin-top:4px"></p>
-        <div class="nav" style="justify-content:flex-start"><button class="btn pri" id="checkUpd">البحث عن تحديث الآن</button></div>
+        <div class="nav" style="justify-content:flex-start"><button class="btn pri" id="checkUpd">البحث عن تحديث الآن<span class="bi">Check for updates</span></button></div>
       </div>
-      <button class="btn" id="reset">مسح التقدّم والبدء من جديد</button>
+      <button class="btn" id="reset">مسح التقدّم والبدء من جديد · Reset progress</button>
     </div>
     <div class="card about">
       <h3>برمجة وتصميم: المهندس شاكر حسين (أبو راشد)</h3>
@@ -222,7 +225,7 @@ const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 const capTTS=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
 let voices=[];
 const loadVoices=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const sel=$("#voice");const cur=S.voice;
-  sel.innerHTML='<option value="">تلقائي (إنجليزي أمريكي)</option>'+voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} — ${esc(v.lang)}</option>`).join("");sel.value=cur}catch(e){}};
+  sel.innerHTML='<option value="">تلقائي (إنجليزي أمريكي) · Auto (US English)</option>'+voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} — ${esc(v.lang)}</option>`).join("");sel.value=cur}catch(e){}};
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 async function speak(text,rate){
   rate=rate||S.rate;
@@ -232,7 +235,7 @@ async function speak(text,rate){
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;
     const v=voices.find(v=>v.name===S.voice)||voices.find(v=>/en[-_]US/i.test(v.lang))||voices[0];if(v)u.voice=v;
     speechSynthesis.speak(u);
-  }catch(e){toast("النطق الصوتي غير مدعوم هنا — ثبّت أصوات Google TTS في جهازك")}
+  }catch(e){toast("النطق الصوتي غير مدعوم هنا — ثبّت أصوات Google TTS · Speech not supported — install Google TTS voices")}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){speak(b.dataset.say,b.dataset.slow?0.55:0)}});
 
@@ -259,7 +262,7 @@ async function loadData(){
 }
 async function checkUpdates(manual){
   const base=(S.updateUrl||CFG.updateUrl||"").trim();
-  if(!base){if(manual)toast("لم يُضبط رابط التحديثات بعد (config.js)");drawUpdInfo();return}
+  if(!base){if(manual)toast("لم يُضبط رابط التحديثات بعد · Update URL not set (config.js)");drawUpdInfo();return}
   const url=base.endsWith("/")?base:base+"/";
   try{
     const rm=await getJSON(url+"manifest.json");let n=0;const extra=ls.get("kalima-extra-packs",[]);
@@ -274,20 +277,20 @@ async function checkUpdates(manual){
     }
     ls.set("kalima-extra-packs",extra);
     S.lastCheck=Date.now();save();
-    if(n){toast(`تم تحديث ${n} حزمة — كلمات جديدة متاحة`);rebuild();route()}else if(manual)toast("لديك أحدث نسخة من الكلمات");
-  }catch(e){if(manual)toast("تعذّر الاتصال بخادم التحديثات")}
+    if(n){toast(`تم تحديث ${n} حزمة — كلمات جديدة متاحة · ${n} pack(s) updated`);rebuild();route()}else if(manual)toast("لديك أحدث نسخة من الكلمات · You have the latest content");
+  }catch(e){if(manual)toast("تعذّر الاتصال بخادم التحديثات · Could not reach the update server")}
   drawUpdInfo();
 }
 function drawUpdInfo(){
-  const t=S.lastCheck?new Date(S.lastCheck).toLocaleString("ar-SA"):"لم يتم بعد";
-  const packs=MAN.packs.map(p=>`${esc(p.title||p.id)}: ${p.count||"?"} (v${p.version})`).join(" · ");
-  $("#updInfo").innerHTML=`${packs}<br>آخر فحص للتحديثات: ${esc(t)}${(S.updateUrl||CFG.updateUrl)?"":"<br>رابط التحديثات غير مضبوط بعد."}`;
+  const t=S.lastCheck?new Date(S.lastCheck).toLocaleString("en-GB"):"لم يتم بعد · Not yet";
+  const packs=MAN.packs.map(p=>`${esc(p.title||p.id)}${p.title_en?" · "+esc(p.title_en):""}: ${p.count||"?"} (v${p.version})`).join(" · ");
+  $("#updInfo").innerHTML=`${packs}<br>آخر فحص للتحديثات · Last check: ${esc(t)}${(S.updateUrl||CFG.updateUrl)?"":"<br>رابط التحديثات غير مضبوط بعد · Update URL not set."}`;
   $("#verLine").textContent=`Kalima v${CFG.appVersion}`;
 }
 
 /* ---------- Decks ---------- */
 let DECKS={};
-const DECK_NAMES={general:"الكلمات العامة",tech:"البرمجة"};
+const DECK_NAMES={general:"الكلمات العامة · General",tech:"البرمجة · Programming"};
 function rebuild(){
   DECKS={};
   if(DATA.general)DECKS.general=DATA.general.map(x=>Object.assign({k:"g:"+x.w},x));
@@ -295,7 +298,7 @@ function rebuild(){
   for(const p of MAN.packs){ // future word packs from updates
     if(["general","tech","conv","grammar"].includes(p.id))continue;
     const d=DATA[p.id];const items=Array.isArray(d)?d:(d&&d.items);
-    if(items&&items[0]&&items[0].w){DECKS[p.id]=items.map(x=>Object.assign({k:p.id+":"+x.w},x));DECK_NAMES[p.id]=p.title||p.id}
+    if(items&&items[0]&&items[0].w){DECKS[p.id]=items.map(x=>Object.assign({k:p.id+":"+x.w},x));DECK_NAMES[p.id]=(p.title||p.id)+(p.title_en?" · "+p.title_en:"")}
   }
   if(!DECKS[S.deck])S.deck="general";
   const seg=Object.keys(DECKS).map(id=>`<button data-d="${esc(id)}">${esc(DECK_NAMES[id]||id)} <small>(${DECKS[id].length})</small></button>`).join("");
@@ -320,27 +323,27 @@ function buildSession(){
   session={q:[...due.slice(0,100),...fresh],i:0};
 }
 function drawToday(){
-  if(!DECKS[S.deck]){$("#flash").innerHTML='<div class="empty">تعذّر تحميل البيانات</div>';return}
+  if(!DECKS[S.deck]){$("#flash").innerHTML='<div class="empty">تعذّر تحميل البيانات · Could not load data</div>';return}
   if(!session)buildSession();
   const s=session;const x=s.q[s.i];
   const deck=DECKS[S.deck];
-  $("#queueInfo").textContent=`المتبقي في الجلسة: ${Math.max(0,s.q.length-s.i)}`;
+  $("#queueInfo").textContent=`المتبقي في الجلسة · Left in session: ${Math.max(0,s.q.length-s.i)}`;
   if(!x){
-    $("#flash").innerHTML=`<div class="word" style="font-size:44px">🎉</div><h2 style="margin:0">أنهيت جلسة اليوم</h2><p class="small">تعلّمت ${S.newToday} كلمة جديدة وراجعت ${S.revToday} كلمة.</p>
-    <div class="nav"><button class="btn pri" id="moreNew">أضف ${S.goal} كلمات أخرى</button><button class="btn" data-go="quiz">اختبر نفسك</button></div>`;
+    $("#flash").innerHTML=`<div class="word" style="font-size:44px">🎉</div><h2 style="margin:0">أنهيت جلسة اليوم</h2><div class="en" style="color:var(--mute)">Today's session is complete</div><p class="small">تعلّمت ${S.newToday} كلمة جديدة وراجعت ${S.revToday} كلمة.<br><span class="ltr">You learned ${S.newToday} new words and reviewed ${S.revToday}.</span></p>
+    <div class="nav"><button class="btn pri" id="moreNew">أضف ${S.goal} كلمات أخرى<span class="bi">Add ${S.goal} more words</span></button><button class="btn" data-go="quiz">اختبر نفسك<span class="bi">Test yourself</span></button></div>`;
     $("#moreNew").onclick=()=>{S.newToday=Math.max(0,S.newToday-S.goal);session=null;save();drawToday()};
     drawStats();return;
   }
   const p=prog(x.k);
-  $("#flash").innerHTML=`<div class="meta"><span>${p?"مراجعة":"كلمة جديدة"} · ${s.i+1}/${s.q.length}</span>${posTag(x.t)}</div>
+  $("#flash").innerHTML=`<div class="meta"><span>${p?"مراجعة · Review":"كلمة جديدة · New word"} · ${s.i+1}/${s.q.length}</span>${posTag(x.t)}</div>
   <div class="word en pop">${esc(x.w)}</div>
   <div class="ipa">${esc(x.i||"")}</div>
   <div class="pron">${esc(x.p||"")}</div>
-  <div><button class="say" data-say="${esc(x.w)}">${ICON} استمع</button><button class="say alt" data-say="${esc(x.w)}" data-slow="1">${ICON} ببطء</button></div>
-  <div class="mean ${hidden?"hid":""}" id="mean" title="اضغط لإظهار المعنى">${esc(x.m)}</div>
-  ${x.e?`<div class="ex"><span class="en">${esc(x.e)}</span><button class="ic" data-say="${esc(x.e)}" aria-label="استمع للجملة">${ICON}</button></div>`:""}
-  ${x.c&&DATA.tech?`<p class="small" style="margin-top:10px">${esc(DATA.tech.cats[x.c]||"")}</p>`:""}
-  <div class="nav">${hidden?`<button class="btn pri" id="reveal">أظهر المعنى</button>`:`<button class="btn no" id="again">لم أحفظها</button><button class="btn ok" id="know">حفظتها ✓</button>`}${p?"":`<button class="btn" id="easy">أعرفها مسبقاً — لا تعرضها</button>`}</div>`;
+  <div><button class="say" data-say="${esc(x.w)}">${ICON} استمع · Listen</button><button class="say alt" data-say="${esc(x.w)}" data-slow="1">${ICON} ببطء · Slow</button></div>
+  <div class="mean ${hidden?"hid":""}" id="mean" title="اضغط لإظهار المعنى · Tap to show meaning">${esc(x.m)}</div>
+  ${x.e?`<div class="ex"><span class="en">${esc(x.e)}</span><button class="ic" data-say="${esc(x.e)}" aria-label="استمع للجملة · Listen to sentence">${ICON}</button></div>`:""}
+  ${x.c&&DATA.tech?`<p class="small" style="margin-top:10px">${esc(DATA.tech.cats[x.c]||"")}${DATA.tech.cats_en?" · "+esc(DATA.tech.cats_en[x.c]||""):""}</p>`:""}
+  <div class="nav">${hidden?`<button class="btn pri" id="reveal">أظهر المعنى<span class="bi">Show meaning</span></button>`:`<button class="btn no" id="again">لم أحفظها<span class="bi">Again</span></button><button class="btn ok" id="know">حفظتها ✓<span class="bi">Got it</span></button>`}${p?"":`<button class="btn" id="easy">أعرفها مسبقاً — لا تعرضها<span class="bi">I already know it</span></button>`}</div>`;
   const rev=()=>{hidden=false;drawToday()};
   $("#mean").onclick=rev;const rb=$("#reveal");if(rb)rb.onclick=rev;
   const grade=ok=>{
@@ -359,9 +362,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b
 function drawStats(){
   const deck=DECKS[S.deck]||[];const seen=deck.filter(x=>prog(x.k)).length;const m=deck.filter(x=>{const p=prog(x.k);return p&&p.b>=3}).length;
   const pct=Math.min(100,Math.round(S.newToday/S.goal*100));
-  $("#stats").innerHTML=[[`${S.newToday}/${S.goal}`,"كلمات جديدة اليوم"],[S.revToday,"مراجعات اليوم"],[m,"كلمة متقنة"],[S.streak,"أيام متتالية"]].map(([b,t])=>`<div class="stat"><b>${b}</b><small>${t}</small></div>`).join("")+
-  `<div class="stat" style="grid-column:1/-1;text-align:start"><small>هدف اليوم</small><div class="bar"><i style="width:${pct}%"></i></div><small style="display:block;margin-top:10px">تقدّمك في «${esc(DECK_NAMES[S.deck]||S.deck)}»: ${seen} من ${deck.length}</small><div class="bar"><i style="width:${deck.length?Math.round(seen/deck.length*100):0}%;background:var(--blue)"></i></div></div>`;
-  $("#hello").textContent=S.newToday>=S.goal?"أحسنت! حققت هدف اليوم":`هدفك اليوم: ${S.goal-S.newToday} كلمة جديدة`;
+  $("#stats").innerHTML=[[`${S.newToday}/${S.goal}`,"كلمات جديدة اليوم","New words today"],[S.revToday,"مراجعات اليوم","Reviews today"],[m,"كلمة متقنة","Mastered words"],[S.streak,"أيام متتالية","Day streak"]].map(([b,t,e])=>`<div class="stat"><b>${b}</b><small>${t}</small><span class="bi" style="color:var(--mute)">${e}</span></div>`).join("")+
+  `<div class="stat" style="grid-column:1/-1;text-align:start"><small>هدف اليوم · Today's goal</small><div class="bar"><i style="width:${pct}%"></i></div><small style="display:block;margin-top:10px">تقدّمك في · Progress in «${esc(DECK_NAMES[S.deck]||S.deck)}»: ${seen} / ${deck.length}</small><div class="bar"><i style="width:${deck.length?Math.round(seen/deck.length*100):0}%;background:var(--blue)"></i></div></div>`;
+  $("#hello").textContent=S.newToday>=S.goal?"أحسنت! حققت هدف اليوم":`هدفك اليوم: ${S.goal-S.newToday} كلمة جديدة`;$("#helloEn").textContent=S.newToday>=S.goal?"Well done! You reached today's goal":`Today's goal: ${S.goal-S.newToday} new words`;
 }
 
 /* ---------- Browse words ---------- */
@@ -370,13 +373,13 @@ $("#q").oninput=()=>{shown=60;drawWords()};
 function drawWords(){
   const deck=DECKS[S.deck]||[];
   const poss=["all",...new Set(deck.map(x=>(x.t||"").split(" / ")[0]))];
-  $("#posChips").innerHTML=poss.map(p=>`<button data-pf="${esc(p)}" class="${p===posF?"on":""} ${p==="all"?"":"ltr"}">${p==="all"?"كل الأنواع":esc(p)}</button>`).join("");
-  if(S.deck==="tech"&&DATA.tech){$("#catChips").hidden=false;$("#catChips").innerHTML=[["all","كل المجالات"],...Object.entries(DATA.tech.cats)].map(([k,v])=>`<button data-cf="${esc(k)}" class="${k===catF?"on":""}">${esc(v)}</button>`).join("")}else $("#catChips").hidden=true;
+  $("#posChips").innerHTML=poss.map(p=>`<button data-pf="${esc(p)}" class="${p===posF?"on":""} ${p==="all"?"":"ltr"}">${p==="all"?"كل الأنواع · All types":esc(p)}</button>`).join("");
+  if(S.deck==="tech"&&DATA.tech){$("#catChips").hidden=false;$("#catChips").innerHTML=[["all","كل المجالات"],...Object.entries(DATA.tech.cats)].map(([k,v])=>`<button data-cf="${esc(k)}" class="${k===catF?"on":""}">${esc(v)}<span class="bi">${k==="all"?"All fields":esc((DATA.tech.cats_en||{})[k]||"")}</span></button>`).join("")}else $("#catChips").hidden=true;
   const q=$("#q").value.trim().toLowerCase();
   const rows=deck.filter(x=>(posF==="all"||(x.t||"").split(" / ").includes(posF))&&(catF==="all"||S.deck!=="tech"||x.c===catF)&&(!q||x.w.toLowerCase().includes(q)||x.m.includes(q)));
-  $("#list").innerHTML=rows.slice(0,shown).map(x=>{const p=prog(x.k);return`<div class="item ${p&&p.b>=3?"done":""}"><button class="ic sp" data-say="${esc(x.w)}" aria-label="استمع">${ICON}</button>
+  $("#list").innerHTML=rows.slice(0,shown).map(x=>{const p=prog(x.k);return`<div class="item ${p&&p.b>=3?"done":""}"><button class="ic sp" data-say="${esc(x.w)}" aria-label="استمع · Listen">${ICON}</button>
   <div><div class="w en">${esc(x.w)} <span class="tt">${esc(x.i||"")}</span></div><div class="a">${esc(x.m)} · ${esc(x.p||"")}</div></div>${posTag(x.t)}</div>`}).join("")||'<div class="empty">لا توجد نتائج</div>';
-  $("#moreBtn").hidden=rows.length<=shown;$("#moreBtn").textContent=`عرض المزيد (${rows.length-shown})`;
+  $("#moreBtn").hidden=rows.length<=shown;$("#moreBtn").textContent=`عرض المزيد · Show more (${rows.length-shown})`;
 }
 $("#moreBtn").onclick=()=>{shown+=100;drawWords()};
 document.addEventListener("click",e=>{const p=e.target.closest("[data-pf]"),c=e.target.closest("[data-cf]");if(p){posF=p.dataset.pf;shown=60;drawWords()}if(c){catF=c.dataset.cf;shown=60;drawWords()}});
@@ -385,41 +388,82 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-pf]"),c=e.
 let convMode="read";
 $("#convMode").onclick=e=>{const b=e.target.closest("button");if(!b)return;convMode=b.dataset.m;[...$("#convMode").children].forEach(c=>c.classList.toggle("on",c===b));drawConv()};
 function drawConv(){
-  const C=DATA.conv;if(!C){$("#convList").innerHTML='<div class="empty">لا توجد بيانات</div>';return}
+  const C=DATA.conv;if(!C){$("#convList").innerHTML='<div class="empty">لا توجد بيانات · No data</div>';return}
   const cats=Object.entries(C.cats);if(!S.convC||!C.cats[S.convC])S.convC=cats[0][0];
-  $("#convChips").innerHTML=cats.map(([k,v])=>`<button data-cc="${esc(k)}" class="${k===S.convC?"on":""}">${esc(v)}</button>`).join("");
+  $("#convChips").innerHTML=cats.map(([k,v])=>`<button data-cc="${esc(k)}" class="${k===S.convC?"on":""}">${esc(v)}<span class="bi">${esc((C.cats_en||{})[k]||"")}</span></button>`).join("");
   $("#convList").innerHTML=C.items.filter(x=>x.c===S.convC).map(x=>`<div class="phrase"><div class="en ${convMode==="practice"?"hid":""}" data-rv>${esc(x.en)}</div><div class="ar">${esc(x.ar)}</div>
-  <div class="acts"><button class="ic sp" style="background:var(--soft)" data-say="${esc(x.en)}" aria-label="استمع">${ICON}</button><button class="ic" style="background:var(--soft);font-size:12px" data-say="${esc(x.en)}" data-slow="1" aria-label="ببطء">0.5×</button></div></div>`).join("");
+  <div class="acts"><button class="ic sp" style="background:var(--soft)" data-say="${esc(x.en)}" aria-label="استمع · Listen">${ICON}</button><button class="ic" style="background:var(--soft);font-size:12px" data-say="${esc(x.en)}" data-slow="1" aria-label="ببطء">0.5×</button></div></div>`).join("");
 }
 document.addEventListener("click",e=>{const c=e.target.closest("[data-cc]");if(c){S.convC=c.dataset.cc;save();drawConv()}const r=e.target.closest("[data-rv]");if(r)r.classList.remove("hid")});
 
 /* ---------- Grammar & sentence building ---------- */
 let ex=null;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=t=>t.toLowerCase().replace(/[.?!,؟،؛:"“”]/g,"").trim();
+const toks=t=>t.replace(/[.?!؟]+$/,"").split(/\s+/).filter(Boolean);
+function exPool(){
+  const G=DATA.grammar||[];
+  if(S.exSrc==="lesson")return G[S.gramI].x.map(([en,ar])=>({en,ar}));
+  const all=G.flatMap(g=>g.x.map(([en,ar])=>({en,ar})));
+  if(DATA.conv)all.push(...DATA.conv.items.filter(x=>toks(x.en).length>=3&&toks(x.en).length<=12).map(x=>({en:x.en,ar:x.ar})));
+  return all;
+}
+function newEx(){
+  const pool=exPool();const pick=pool[Math.random()*pool.length|0];
+  const arMode=S.exLang==="ar";const words=toks(arMode?pick.ar:pick.en);
+  ex={ans:words,bank:shuffle(words.map((w,i)=>({w,i}))),built:[],en:pick.en,ar:pick.ar,ar_mode:arMode,hint:0};
+  if(ex.bank.map(t=>t.w).join(" ")===words.join(" ")&&words.length>1)ex.bank.reverse();
+}
 function drawGram(){
-  const G=DATA.grammar;if(!G){$("#lesson").innerHTML='<div class="empty">لا توجد بيانات</div>';return}
-  S.gramI=Math.min(S.gramI,G.length-1);
-  $("#gramChips").innerHTML=G.map((g,i)=>`<button data-gi="${i}" class="${i===S.gramI?"on":""}">${i+1}. ${esc(g.t)}</button>`).join("");
+  const G=DATA.grammar;if(!G){$("#lesson").innerHTML='<div class="empty">لا توجد بيانات · No data</div>';return}
+  S.gramI=Math.min(S.gramI,G.length-1);S.exLang=S.exLang||"en";S.exSrc=S.exSrc||"lesson";
+  $("#gramChips").innerHTML=G.map((g,i)=>`<button data-gi="${i}" class="${i===S.gramI?"on":""}">${i+1}. ${esc(g.t)}${g.te?`<span class="bi">${esc(g.te)}</span>`:""}</button>`).join("");
   const g=G[S.gramI];
-  const pick=g.x[Math.random()*g.x.length|0];
-  const words=pick[0].replace(/([.?!,])$/,"").split(" ");
-  ex={ans:words,bank:shuffle(words.map((w,i)=>({w,i}))),built:[],full:pick[0],ar:pick[1]};
-  $("#lesson").innerHTML=`<h2 style="margin:0">${esc(g.t)}</h2><div class="formula en">${esc(g.f)}</div><p>${esc(g.d)}</p>
-  <div class="list">${g.x.map(([en,ar])=>`<div class="phrase"><div class="en">${esc(en)}</div><div class="ar">${esc(ar)}</div><div class="acts"><button class="ic" style="background:var(--soft)" data-say="${esc(en)}" aria-label="استمع">${ICON}</button></div></div>`).join("")}</div>
-  <h3 style="margin:22px 0 4px">تمرين: رتّب الكلمات لتكوين الجملة</h3><p class="small">المعنى: ${esc(ex.ar)}</p>
-  <div class="build" id="build"></div><div class="bank" id="bank"></div>
-  <div class="nav"><button class="btn" id="exReset">إعادة</button><button class="btn pri" id="exCheck">تحقّق</button><button class="btn" id="exNew">تمرين آخر</button></div><p id="exRes" style="text-align:center;font-weight:700"></p>`;
+  $("#lesson").innerHTML=`<h2 style="margin:0">${esc(g.t)}</h2>${g.te?`<div class="en" style="font-size:20px;color:var(--blueT)">${esc(g.te)}</div>`:""}<div class="formula en">${esc(g.f)}</div><p>${esc(g.d)}</p>${g.de?`<p class="ltr" style="color:var(--mute);margin-top:-6px">${esc(g.de)}</p>`:""}
+  <div class="list">${g.x.map(([en,ar])=>`<div class="phrase"><div class="en">${esc(en)}</div><div class="ar">${esc(ar)}</div><div class="acts"><button class="ic" style="background:var(--soft)" data-say="${esc(en)}" aria-label="استمع Listen">${ICON}</button></div></div>`).join("")}</div>
+  <div id="exBox"></div>`;
+  newEx();drawExBox();
+}
+function drawExBox(){
+  const ar=ex.ar_mode;
+  $("#exBox").innerHTML=`<h3 style="margin:24px 0 2px">تمرين: رتّب الكلمات لتكوين الجملة</h3>
+  <div class="en" style="color:var(--mute);margin-bottom:10px">Exercise: Arrange the words to form the sentence</div>
+  <div class="seg">${[["en","رتّب الجملة الإنجليزية","Build the English sentence"],["ar","رتّب الترجمة العربية","Build the Arabic translation"]].map(([k,a,e])=>`<button data-xl="${k}" class="${S.exLang===k?"on":""}">${a}<span class="bi">${e}</span></button>`).join("")}</div>
+  <div class="seg" style="margin-top:8px">${[["lesson","من هذا الدرس","This lesson"],["all","من كل الجمل","All sentences"]].map(([k,a,e])=>`<button data-xs="${k}" class="${S.exSrc===k?"on":""}">${a}<span class="bi">${e}</span></button>`).join("")}</div>
+  <div class="ex" style="margin-top:14px">${ar?`<span class="en">${esc(ex.en)}</span><button class="ic" data-say="${esc(ex.en)}" aria-label="Listen">${ICON}</button>`:`<span style="text-align:right;flex:1">المعنى · Meaning: ${esc(ex.ar)}</span><button class="ic" data-say="${esc(ex.en)}" aria-label="Listen">${ICON}</button>`}</div>
+  <div class="build ${ar?"rtl":""}" id="build"></div><div class="bank ${ar?"rtl":""}" id="bank"></div>
+  <div class="nav"><button class="btn" id="exReset">إعادة<span class="bi">Reset</span></button><button class="btn" id="exHint">تلميح<span class="bi">Hint</span></button><button class="btn pri" id="exCheck">تحقّق<span class="bi">Check</span></button><button class="btn" id="exNew">تمرين آخر<span class="bi">Next exercise</span></button></div>
+  <p id="exRes" style="text-align:center;font-weight:700;margin-bottom:0"></p><p class="small" style="text-align:center">الصحيح · Correct: ${S.exOk||0} · المحاولات · Attempts: ${S.exTry||0}</p>`;
   drawEx();
-  $("#exReset").onclick=()=>{ex.built=[];ex.bank=shuffle(ex.ans.map((w,i)=>({w,i})));$("#exRes").textContent="";drawEx()};
-  $("#exNew").onclick=drawGram;
-  $("#exCheck").onclick=()=>{const ok=ex.built.map(t=>t.w).join(" ")===ex.ans.join(" ");$("#exRes").innerHTML=ok?'<span style="color:var(--good)">ممتاز! الجملة صحيحة ✓</span>':`<span style="color:var(--bad)">ليست صحيحة. الصحيح:</span> <span class="en">${esc(ex.full)}</span>`;if(ok)speak(ex.full)};
+  $("#exReset").onclick=()=>{ex.bank=shuffle([...ex.bank,...ex.built]);ex.built=[];$("#exRes").textContent="";drawEx()};
+  $("#exHint").onclick=()=>{
+    // move the next correct word into place
+    const n=ex.built.length;const okSoFar=ex.built.every((t,i)=>t.w===ex.ans[i]);
+    if(!okSoFar){ex.bank.push(...ex.built);ex.built=[]}
+    const want=ex.ans[ex.built.length];const j=ex.bank.findIndex(t=>t.w===want);
+    if(j>=0){ex.built.push(ex.bank.splice(j,1)[0]);ex.hint++}drawEx();
+  };
+  $("#exNew").onclick=()=>{newEx();drawExBox()};
+  $("#exCheck").onclick=()=>{
+    if(!ex.built.length){toast("اضغط الكلمات أولاً · Tap the words first");return}
+    S.exTry=(S.exTry||0)+1;
+    const ok=norm(ex.built.map(t=>t.w).join(" "))===norm(ex.ans.join(" "));
+    if(ok)S.exOk=(S.exOk||0)+1;save();
+    $("#exRes").innerHTML=ok?`<span style="color:var(--good)">ممتاز! الجملة صحيحة ✓ · Correct!</span>`:
+      `<span style="color:var(--bad)">ليست صحيحة · Not quite.</span><br>الصحيح · Correct: <span class="${ar?"":"en"}">${esc(ar?ex.ar:ex.en)}</span>`;
+    speak(ex.en);
+    const c=$("#exBox .small:last-child");if(c)c.textContent=`الصحيح · Correct: ${S.exOk||0} · المحاولات · Attempts: ${S.exTry}`;
+  };
 }
 function drawEx(){
-  $("#build").innerHTML=ex.built.map((t,i)=>`<button class="tok" data-bi="${i}">${esc(t.w)}</button>`).join("")||'<span class="small" style="direction:rtl">اضغط الكلمات بالترتيب الصحيح</span>';
-  $("#bank").innerHTML=ex.bank.map((t,i)=>`<button class="tok" data-ki="${i}">${esc(t.w)}</button>`).join("");
+  const ar=ex.ar_mode;
+  $("#build").innerHTML=ex.built.map((t,i)=>`<button class="tok ${ar?"ar":""}" data-bi="${i}">${esc(t.w)}</button>`).join("")||'<span class="small" style="direction:rtl">اضغط الكلمات بالترتيب الصحيح · Tap the words in the right order</span>';
+  $("#bank").innerHTML=ex.bank.map((t,i)=>`<button class="tok ${ar?"ar":""}" data-ki="${i}">${esc(t.w)}</button>`).join("");
 }
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-gi]");if(g){S.gramI=+g.dataset.gi;save();drawGram();return}
+  const xl=e.target.closest("[data-xl]");if(xl){S.exLang=xl.dataset.xl;save();newEx();drawExBox();return}
+  const xs=e.target.closest("[data-xs]");if(xs){S.exSrc=xs.dataset.xs;save();newEx();drawExBox();return}
   const k=e.target.closest("[data-ki]");if(k&&ex){ex.built.push(ex.bank.splice(+k.dataset.ki,1)[0]);drawEx();return}
   const b=e.target.closest("[data-bi]");if(b&&ex){ex.bank.push(ex.built.splice(+b.dataset.bi,1)[0]);drawEx()}
 });
@@ -432,21 +476,21 @@ function quizPool(){
   return Q.src==="learned"&&learned.length>=8?learned:deck;
 }
 function newQ(){
-  const pool=quizPool();if(pool.length<4){$("#quiz").innerHTML='<div class="empty">لا توجد كلمات كافية</div>';return}
+  const pool=quizPool();if(pool.length<4){$("#quiz").innerHTML='<div class="empty">لا توجد كلمات كافية · Not enough words</div>';return}
   const x=pool[Math.random()*pool.length|0];
   const deck=DECKS[S.deck];const others=shuffle(deck.filter(y=>y.w!==x.w&&y.m!==x.m)).slice(0,3);
   Q.cur={x,opts:shuffle([x,...others])};Q.done=false;drawQuiz();
   if(Q.mode==="listen")setTimeout(()=>speak(x.w),250);
 }
 function drawQuiz(){
-  if(Q.n>=10){$("#quiz").innerHTML=`<div class="word en">${Q.score}/10</div><p>${Q.score>=8?"ممتاز! مستواك رائع":Q.score>=5?"جيد، واصل التدريب":"راجع كلماتك وحاول مجدداً"}</p><button class="btn pri" id="again">اختبار جديد</button>`;
+  if(Q.n>=10){$("#quiz").innerHTML=`<div class="word en">${Q.score}/10</div><p>${Q.score>=8?"ممتاز! مستواك رائع · Excellent!":Q.score>=5?"جيد، واصل التدريب · Good, keep practicing":"راجع كلماتك وحاول مجدداً · Review your words and try again"}</p><button class="btn pri" id="again">اختبار جديد<span class="bi">New quiz</span></button>`;
     $("#again").onclick=()=>{Q.n=0;Q.score=0;newQ()};return}
   if(!Q.cur){newQ();return}
   const{x,opts}=Q.cur,m=Q.mode;
-  const prompt=m==="listen"?`<button class="say" id="qsay" style="margin-top:20px">${ICON} استمع للكلمة</button>`:m==="rev"?`<div class="mean" style="margin-top:22px">${esc(x.m)}</div>`:`<div class="word en">${esc(x.w)}</div>${posTag(x.t)}`;
-  $("#quiz").innerHTML=`<div class="seg">${[["mean","اختر المعنى"],["rev","اختر الكلمة"],["listen","استماع"]].map(([k,v])=>`<button data-qm="${k}" class="${k===m?"on":""}">${v}</button>`).join("")}</div>
-  <div class="seg" style="margin-top:8px">${[["learned","مما درسته"],["all","من كل القائمة"]].map(([k,v])=>`<button data-qs="${k}" class="${k===Q.src?"on":""}">${v}</button>`).join("")}</div>
-  <div class="meta" style="margin-top:14px"><span>السؤال ${Q.n+1} من 10 · ${esc(DECK_NAMES[S.deck]||"")}</span><span>النتيجة: ${Q.score}</span></div>
+  const prompt=m==="listen"?`<button class="say" id="qsay" style="margin-top:20px">${ICON} استمع للكلمة · Listen</button>`:m==="rev"?`<div class="mean" style="margin-top:22px">${esc(x.m)}</div>`:`<div class="word en">${esc(x.w)}</div>${posTag(x.t)}`;
+  $("#quiz").innerHTML=`<div class="seg">${[["mean","اختر المعنى","Pick the meaning"],["rev","اختر الكلمة","Pick the word"],["listen","استماع","Listening"]].map(([k,v,e])=>`<button data-qm="${k}" class="${k===m?"on":""}">${v}<span class="bi">${e}</span></button>`).join("")}</div>
+  <div class="seg" style="margin-top:8px">${[["learned","مما درسته","Studied words"],["all","من كل القائمة","Whole list"]].map(([k,v,e])=>`<button data-qs="${k}" class="${k===Q.src?"on":""}">${v}<span class="bi">${e}</span></button>`).join("")}</div>
+  <div class="meta" style="margin-top:14px"><span>السؤال · Question ${Q.n+1}/10 · ${esc(DECK_NAMES[S.deck]||"")}</span><span>النتيجة · Score: ${Q.score}</span></div>
   ${prompt}
   <div class="opts">${opts.map((o,i)=>`<button data-oi="${i}" class="${m==="mean"?"":"en"}">${esc(m==="mean"?o.m:o.w)}</button>`).join("")}</div><div class="nav" id="qn"></div>`;
   const qs=$("#qsay");if(qs)qs.onclick=()=>speak(x.w);
@@ -458,7 +502,7 @@ document.addEventListener("click",e=>{
   Q.done=true;const{x,opts}=Q.cur;const ok=opts[+o.dataset.oi].w===x.w;if(ok)Q.score++;
   o.classList.add(ok?"r":"x");document.querySelectorAll("[data-oi]").forEach(c=>{if(opts[+c.dataset.oi].w===x.w)c.classList.add("r")});
   speak(x.w);
-  $("#qn").innerHTML=`<p style="margin:0 0 8px;width:100%">${ok?"إجابة صحيحة 👏":`الصحيح: <span class="en">${esc(x.w)}</span> = ${esc(x.m)}`}</p><button class="btn pri" id="qnext">التالي</button>`;
+  $("#qn").innerHTML=`<p style="margin:0 0 8px;width:100%">${ok?"إجابة صحيحة 👏 · Correct!":`الصحيح · Correct answer: <span class="en">${esc(x.w)}</span> = ${esc(x.m)}`}</p><button class="btn pri" id="qnext">التالي<span class="bi">Next</span></button>`;
   $("#qnext").onclick=()=>{Q.n++;Q.n>=10?drawQuiz():newQ()};
 });
 
@@ -469,14 +513,14 @@ function show(v){if(!views[v])v="today";cur=v;document.querySelectorAll(".tabs b
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="quiz")Q.cur=null,Q.n=0,Q.score=0;views[v]();try{history.replaceState(null,"","#"+v)}catch(e){}}
 const route=()=>views[cur]();
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
-$("#level").value=S.level;$("#level").onchange=e=>{S.level=+e.target.value;session=null;save();toast("تم الحفظ")};
-$("#goal").value=S.goal;$("#goal").onchange=e=>{S.goal=+e.target.value;session=null;save();toast("تم الحفظ")};
+$("#level").value=S.level;$("#level").onchange=e=>{S.level=+e.target.value;session=null;save();toast("تم الحفظ · Saved")};
+$("#goal").value=S.goal;$("#goal").onchange=e=>{S.goal=+e.target.value;session=null;save();toast("تم الحفظ · Saved")};
 const rv=()=>$("#rateV").textContent="("+S.rate+")";$("#rate").value=S.rate;rv();
 $("#rate").oninput=e=>{S.rate=+e.target.value;rv();save()};$("#rate").onchange=()=>speak("Hello, how are you today?");
 $("#voice").onchange=e=>{S.voice=e.target.value;save();speak("Welcome to Kalima")};
 $("#checkUpd").onclick=()=>checkUpdates(true);
-let armed=false;$("#reset").onclick=()=>{if(!armed){armed=true;$("#reset").textContent="اضغط مرة أخرى للتأكيد";setTimeout(()=>{armed=false;$("#reset").textContent="مسح التقدّم والبدء من جديد"},3000);return}
-  S.p={};S.newToday=0;S.revToday=0;S.streak=0;session=null;armed=false;save();$("#reset").textContent="مسح التقدّم والبدء من جديد";toast("تم البدء من جديد")};
+let armed=false;$("#reset").onclick=()=>{if(!armed){armed=true;$("#reset").textContent="اضغط مرة أخرى للتأكيد · Tap again to confirm";setTimeout(()=>{armed=false;$("#reset").textContent="مسح التقدّم والبدء من جديد · Reset progress"},3000);return}
+  S.p={};S.newToday=0;S.revToday=0;S.streak=0;session=null;armed=false;save();$("#reset").textContent="مسح التقدّم والبدء من جديد · Reset progress";toast("تم البدء من جديد · Progress reset")};
 document.addEventListener("keydown",e=>{if(cur!=="today"||/INPUT|SELECT/.test(e.target.tagName))return;
   if(e.key===" "){e.preventDefault();const x=session&&session.q[session.i];if(x)speak(x.w)}
   if(e.key==="Enter"){const b=$("#reveal")||$("#know");if(b)b.click()}
@@ -486,7 +530,7 @@ document.addEventListener("keydown",e=>{if(cur!=="today"||/INPUT|SELECT/.test(e.
 (async()=>{
   await loadData();rebuild();
   const total=(DATA.general?DATA.general.length:0)+(DATA.tech?DATA.tech.items.length:0);
-  $("#upd").textContent=`${total.toLocaleString("en")} كلمة · ${DATA.conv?DATA.conv.items.length:0} عبارة`;
+  $("#upd").innerHTML=`${total.toLocaleString("en")} كلمة <span class="ltr">words</span> · ${DATA.conv?DATA.conv.items.length:0} عبارة <span class="ltr">phrases</span>`;
   show((location.hash||"").slice(1));drawUpdInfo();
   checkUpdates(false);setInterval(()=>checkUpdates(false),6*3600*1000);
   try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor&&!/claude|usercontent/.test(location.host))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}

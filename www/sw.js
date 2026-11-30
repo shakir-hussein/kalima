@@ -1,5 +1,5 @@
 // Offline cache for the installable web version (PWA)
-const C = 'kalima-shell-v2';
+const C = 'kalima-shell-v3';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/manifest.json', 'data/general.json', 'data/tech.json', 'data/conv.json', 'data/grammar.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

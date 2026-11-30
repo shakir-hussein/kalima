@@ -1,34 +1,38 @@
 {
  "app": "kalima",
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "packs": [
   {
    "id": "general",
    "title": "الكلمات العامة",
    "file": "general.json",
    "version": 1,
-   "count": 2847
+   "count": 2847,
+   "title_en": "General words"
   },
   {
    "id": "tech",
    "title": "البرمجة وهندسة البرمجيات",
    "file": "tech.json",
-   "version": 1,
-   "count": 418
+   "version": 2,
+   "count": 418,
+   "title_en": "Programming & software engineering"
   },
   {
    "id": "conv",
    "title": "المحادثات",
    "file": "conv.json",
-   "version": 1,
-   "count": 177
+   "version": 2,
+   "count": 177,
+   "title_en": "Conversations"
   },
   {
    "id": "grammar",
    "title": "تركيب الجملة",
    "file": "grammar.json",
-   "version": 1,
-   "count": 18
+   "version": 2,
+   "count": 18,
+   "title_en": "Sentence structure"
   }
  ]
 }
