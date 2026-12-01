@@ -1,21 +1,21 @@
 {
  "app": "kalima",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "packs": [
   {
    "id": "general",
    "title": "الكلمات العامة",
    "file": "general.json",
-   "version": 1,
-   "count": 2847,
+   "version": 2,
+   "count": 3789,
    "title_en": "General words"
   },
   {
    "id": "tech",
    "title": "البرمجة وهندسة البرمجيات",
    "file": "tech.json",
-   "version": 2,
-   "count": 418,
+   "version": 3,
+   "count": 578,
    "title_en": "Programming & software engineering"
   },
   {
@@ -33,6 +33,22 @@
    "version": 2,
    "count": 18,
    "title_en": "Sentence structure"
+  },
+  {
+   "id": "phrasal",
+   "title": "الأفعال المركّبة والتعابير",
+   "title_en": "Phrasal verbs & idioms",
+   "file": "phrasal.json",
+   "version": 1,
+   "count": 276
+  },
+  {
+   "id": "business",
+   "title": "إنجليزي العمل والأعمال",
+   "title_en": "Business English",
+   "file": "business.json",
+   "version": 1,
+   "count": 213
   }
  ]
 }

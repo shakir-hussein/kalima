@@ -253,12 +253,12 @@ async function loadData(){
   try{MAN=await getJSON("data/manifest.json")}catch(e){MAN={packs:[]}}
   for(const p of MAN.packs){
     const cached=ls.get(PACK_KEY(p.id),null);
-    if(cached&&cached.version>=p.version&&validPack(p.id,cached.data)){DATA[p.id]=cached.data;p.version=cached.version;continue}
+    if(cached&&cached.version>=p.version&&validPack(p.id,cached.data)){DATA[p.id]=cached.data;p.version=cached.version;if(cached.count)p.count=cached.count;continue}
     try{DATA[p.id]=await getJSON("data/"+p.file)}catch(e){}
   }
   // packs added online that the bundled app doesn't know yet
   const extra=ls.get("kalima-extra-packs",[]);
-  for(const ep of extra){if(!MAN.packs.find(p=>p.id===ep.id)){const c=ls.get(PACK_KEY(ep.id),null);if(c){DATA[ep.id]=c.data;MAN.packs.push(Object.assign({},ep,{version:c.version}))}}}
+  for(const ep of extra){if(!MAN.packs.find(p=>p.id===ep.id)){const c=ls.get(PACK_KEY(ep.id),null);if(c){DATA[ep.id]=c.data;MAN.packs.push(Object.assign({},ep,{version:c.version,count:c.count||ep.count}))}}}
 }
 async function checkUpdates(manual){
   const base=(S.updateUrl||CFG.updateUrl||"").trim();
@@ -271,8 +271,8 @@ async function checkUpdates(manual){
       if(lp&&lp.version>=rp.version)continue;
       const obj=await getJSON(url+rp.file);
       if(!validPack(rp.id,obj))continue;
-      DATA[rp.id]=obj;ls.set(PACK_KEY(rp.id),{version:rp.version,data:obj});
-      if(lp){lp.version=rp.version;lp.count=rp.count}else{MAN.packs.push(rp);extra.push({id:rp.id,title:rp.title,file:rp.file,count:rp.count});}
+      DATA[rp.id]=obj;ls.set(PACK_KEY(rp.id),{version:rp.version,data:obj,count:rp.count});
+      if(lp){lp.version=rp.version;lp.count=rp.count;const xe=extra.find(e=>e.id===rp.id);if(xe){xe.title_en=rp.title_en;xe.count=rp.count}}else{MAN.packs.push(rp);extra.push({id:rp.id,title:rp.title,title_en:rp.title_en,file:rp.file,count:rp.count});}
       n++;
     }
     ls.set("kalima-extra-packs",extra);
