@@ -529,7 +529,7 @@ document.addEventListener("keydown",e=>{if(cur!=="today"||/INPUT|SELECT/.test(e.
 /* ---------- Start ---------- */
 (async()=>{
   await loadData();rebuild();
-  const total=(DATA.general?DATA.general.length:0)+(DATA.tech?DATA.tech.items.length:0);
+  const total=Object.values(DECKS).reduce((n,d)=>n+d.length,0);
   $("#upd").innerHTML=`${total.toLocaleString("en")} كلمة <span class="ltr">words</span> · ${DATA.conv?DATA.conv.items.length:0} عبارة <span class="ltr">phrases</span>`;
   show((location.hash||"").slice(1));drawUpdInfo();
   checkUpdates(false);setInterval(()=>checkUpdates(false),6*3600*1000);

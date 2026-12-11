@@ -1,29 +1,29 @@
 {
  "app": "kalima",
- "updated": "2026-12-01",
+ "updated": "2026-12-11",
  "packs": [
   {
    "id": "general",
    "title": "الكلمات العامة",
    "file": "general.json",
-   "version": 2,
-   "count": 3789,
+   "version": 3,
+   "count": 4939,
    "title_en": "General words"
   },
   {
    "id": "tech",
    "title": "البرمجة وهندسة البرمجيات",
    "file": "tech.json",
-   "version": 3,
-   "count": 578,
+   "version": 4,
+   "count": 1012,
    "title_en": "Programming & software engineering"
   },
   {
    "id": "conv",
    "title": "المحادثات",
    "file": "conv.json",
-   "version": 2,
-   "count": 177,
+   "version": 3,
+   "count": 283,
    "title_en": "Conversations"
   },
   {
@@ -49,6 +49,14 @@
    "file": "business.json",
    "version": 1,
    "count": 213
+  },
+  {
+   "id": "american",
+   "title": "التعابير الأمريكية والعامية",
+   "title_en": "American expressions & slang",
+   "file": "american.json",
+   "version": 1,
+   "count": 207
   }
  ]
 }
