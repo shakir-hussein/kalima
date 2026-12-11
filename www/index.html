@@ -2,206 +2,323 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2446d8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3D3A">
 <meta name="author" content="Eng. Shakir Hussein (Abu Rashid)">
 <title>كلمة — Kalima English</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a serious but warm study coach for an intensive learner
-   IDEA: a pocket deck of vocabulary index cards plus a phrasebook
-   PICTURE: the live study card — huge US word, IPA, Arabic-letter pronunciation, speaker
-   COLOUR and TYPE: royal blue field, white cards, coral accent; Fraunces for English, Readex Pro for Arabic
-   LAYOUT: blue band, card overlaps it, scrollable tab row, stacked sections on phones */
+/* VOICE: calm, premium study companion — quiet surfaces, one confident brand colour
+   IDEA: a well-made pocket dictionary card held in a modern app shell
+   PICTURE: the study card with its serif headword, IPA line and big play button
+   COLOUR and TYPE: deep emerald-teal brand, warm gold accent, neutral slate surfaces; Fraunces headwords, IBM Plex Sans Arabic + Inter UI
+   LAYOUT: compact top bar, page title, content column; bottom tab bar on phones, side rail on desktop */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6ff,#0c1130);--card:light-dark(#fff,#161d4a);--ink:light-dark(#121633,#eef1ff);
---mute:light-dark(#5a6088,#a8b0dc);--line:light-dark(#dfe3f7,#2a3366);--blue:#2446d8;--blue2:light-dark(#2446d8,#1a2f9e);
---blueT:light-dark(#2446d8,#8da2ff);--coral:#ff6b4a;--soft:light-dark(#eef1ff,#1d2558);--good:#18a36b;--bad:#e5484d}
+--bg:light-dark(#F4F6F5,#0A100F);--surface:light-dark(#FFFFFF,#121A19);--surface2:light-dark(#EEF2F1,#1A2423);
+--ink:light-dark(#0F1B1A,#E7EEEC);--mute:light-dark(#5B6B69,#93A4A1);--line:light-dark(#E1E7E5,#24302E);
+--brand:light-dark(#0B6E66,#2CC3AF);--brand-strong:light-dark(#09524C,#5EDBC8);--brand-ink:light-dark(#FFFFFF,#04211E);
+--brand-soft:light-dark(#E3F1EF,#12302C);--gold:light-dark(#A8772A,#E3B866);--gold-soft:light-dark(#F7EEDD,#2E2517);
+--good:light-dark(#13804B,#43C98A);--bad:light-dark(#C2413A,#F07A72);--bad-soft:light-dark(#FBE9E7,#3A1C1A);
+--shadow:0 1px 2px rgba(10,30,28,.05),0 8px 24px rgba(10,30,28,.06);--r:20px;
+--ar:"IBM Plex Sans Arabic","Inter",Tahoma,sans-serif;--lat:"Inter","IBM Plex Sans Arabic",sans-serif;--serif:"Fraunces",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ar);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:10px}
-.en{font-family:Fraunces,Georgia,serif;direction:ltr;unicode-bidi:isolate}
-.ltr{direction:ltr;unicode-bidi:isolate}
-.top{background:var(--blue2);color:#fff;padding:18px max(5vw,16px) 112px}
-.row{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
-.brand svg{width:38px;height:38px}
-.pill{background:rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;font-size:14px}
-.top h1{max-width:900px;margin:16px auto 0;font-size:clamp(24px,5vw,38px);line-height:1.15;text-wrap:balance}
-.top p{max-width:900px;margin:6px auto 0;opacity:.85}
-main{max-width:900px;margin:-92px auto 0;padding:0 max(4vw,12px) 30px}
-.tabs{display:flex;gap:6px;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 10px 30px rgba(20,30,90,.12);position:relative;z-index:2;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:1 0 auto;border-radius:12px;padding:8px 14px;font-weight:500;color:var(--mute);white-space:nowrap}
-.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
-.tabs .bi{font-size:11px}
-.view{display:none;margin-top:16px}.view.on{display:block}
-.card{background:var(--card);border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(20,30,90,.08)}
-.seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg button{border-radius:10px;padding:6px 14px;min-height:38px}.seg button.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);font-weight:700}
-.bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.flash{padding:clamp(20px,4vw,40px);text-align:center;position:relative;overflow:hidden}
-.flash::after{content:"";position:absolute;inset:auto -50px -70px auto;width:200px;height:200px;border-radius:50%;background:var(--soft);z-index:0}
-.flash>*{position:relative;z-index:1}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px;flex-wrap:wrap}
-.pos{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg);direction:ltr;font-family:"Readex Pro",sans-serif}
-.tagn{background:#2446d8;color:#fff}.tagv{background:#ff6b4a;color:#fff}.taga{background:#18a36b;color:#fff}.tagd{background:#9b4dca;color:#fff}
-.word{font-size:clamp(40px,10vw,74px);font-weight:800;line-height:1.05;margin:16px 0 6px;overflow-wrap:anywhere}
-.ipa{font-size:20px;color:var(--blueT);direction:ltr;font-family:"Readex Pro",sans-serif}
-.pron{font-size:20px;color:var(--mute);margin-top:2px}
-.say{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;margin:14px 4px 0;box-shadow:0 8px 20px rgba(255,107,74,.3)}
-.say.alt{background:var(--soft);color:var(--ink);box-shadow:none}
-.say svg,.ic svg{width:22px;height:22px}
-.mean{margin-top:18px;font-size:clamp(24px,6vw,32px);font-weight:700;min-height:48px}
-.hid{filter:blur(10px);cursor:pointer;user-select:none}
-.ex{margin-top:12px;background:var(--soft);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left}
-.ex span{font-size:17px}
-.ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);display:inline-grid;place-items:center}
-.nav{display:flex;gap:10px;margin-top:20px;justify-content:center;flex-wrap:wrap}
-.btn{border-radius:14px;padding:10px 18px;font-weight:500;background:var(--soft)}
-.btn.pri{background:var(--blue);color:#fff}.btn.ok{background:var(--good);color:#fff}.btn.no{background:var(--bad);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--blueT)}.stat small{color:var(--mute)}
-.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--coral);border-radius:9px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.tools input,.tools select{flex:1 1 200px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;font-size:16px;min-height:44px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}
-.chips button{flex:none;border-radius:999px;padding:4px 14px;background:var(--card);border:1px solid var(--line);font-size:14px;min-height:38px}
-.chips button.on{background:var(--ink);color:var(--bg)}
+svg{flex:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:12px}
+.en{font-family:var(--serif);direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--lat)}
+.bi{display:block;font:500 11px/1.2 var(--lat);opacity:.72;direction:ltr;margin-top:2px}
+.small{color:var(--mute);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+/* ---- app bar ---- */
+.appbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px}
+.appbar .in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#0B6E66,#073F3B);display:grid;place-items:center;color:#fff;font:700 17px/1 var(--serif);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.logo i{position:absolute}
+.brand b{font-size:18px;display:block;line-height:1.1}
+.brand small{font:500 12px var(--lat);color:var(--mute);display:block;direction:ltr;text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mute);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good)}
+/* ---- layout ---- */
+.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,16px)}
+.layout{display:block}
+main{padding-top:18px;max-width:760px;margin-inline:auto}
+.ptitle{margin:4px 0 16px}
+.ptitle h1{margin:0;font-size:clamp(24px,5vw,30px);line-height:1.15;font-weight:700}
+.ptitle .en{color:var(--mute);font-size:17px;display:block;margin-top:2px}
+.greet{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;flex-wrap:wrap}
+.greet h2{margin:0;font-size:17px;font-weight:600}.greet .en{color:var(--mute);font-size:14px;display:block}
+/* ---- nav: bottom bar on phones, rail on desktop ---- */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:14px;color:var(--mute);font-size:11.5px;font-weight:500;line-height:1.1}
+.tabs button svg{width:23px;height:23px}
+.tabs button .bi{display:none}
+.tabs button[aria-selected=true]{color:var(--brand)}
+.tabs button[aria-selected=true] .ico{background:var(--brand-soft)}
+.tabs .ico{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .2s}
+@media(min-width:960px){
+ body{padding-bottom:0}
+ .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+ .tabs{position:sticky;top:78px;inset:auto;display:flex;flex-direction:column;gap:4px;background:none;backdrop-filter:none;border:0;padding:18px 0}
+ .tabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;font-size:15px;text-align:start}
+ .tabs button .bi{display:block;font-size:11px}
+ .tabs .ico{width:38px;height:38px;border-radius:12px}
+ .tabs button[aria-selected=true]{background:var(--surface);box-shadow:var(--shadow);color:var(--ink)}
+ .tabs button[aria-selected=true] .ico{background:var(--brand);color:var(--brand-ink)}
+ main{margin:0}
+}
+.view{display:none}.view.on{display:block}
+/* ---- deck chips ---- */
+.chips,.seg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;margin-bottom:6px}
+.chips::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+.chips button,.seg button{flex:none;border-radius:14px;padding:7px 14px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink);text-align:center;min-height:42px}
+.chips button small{color:var(--mute);font:500 12px var(--lat)}
+.chips button.on,.seg button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chips button.on small,.chips button.on .bi,.seg button.on .bi{color:inherit;opacity:.85}
+.seg{display:inline-flex;max-width:100%;background:var(--surface2);border-radius:16px;padding:4px;gap:4px;border:1px solid var(--line)}
+.seg button{border:0;background:none;min-height:40px}
+.seg button.on{box-shadow:var(--shadow)}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar-top .chips{flex:1}
+/* ---- study card ---- */
+.flash{padding:clamp(18px,4vw,30px);text-align:center;position:relative}
+.fc-top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+.tag.new{background:var(--gold-soft);color:var(--gold)}.tag.rev{background:var(--brand-soft);color:var(--brand)}
+.fc-count{font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{height:4px;border-radius:9px;background:var(--surface2);margin:12px 0 0;overflow:hidden}.fc-bar i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .3s}
+.fc-cat{margin-top:18px;font-size:13px;color:var(--mute)}
+.word{font:700 clamp(40px,10vw,64px)/1.08 var(--serif);margin:10px 0 10px;overflow-wrap:anywhere;letter-spacing:-.01em;direction:ltr}
+.fc-pos{margin-bottom:10px}
+.pos{display:inline-block;border-radius:8px;padding:3px 10px;font:600 12.5px var(--lat);background:var(--surface2);color:var(--mute);direction:ltr;letter-spacing:.01em}
+.tagn{background:#E6EEFB;color:#2650A8}.tagv{background:#FBE9E3;color:#B0472A}.taga{background:#E3F2EA;color:#1E7A4C}.tagd{background:#F0E8F8;color:#6E44A0}
+:root[data-theme=dark] .tagn,:root:not([data-theme=light]) .tagn{background:light-dark(#E6EEFB,#1B2A45);color:light-dark(#2650A8,#9DB8F2)}
+:root:not([data-theme=light]) .tagv{background:light-dark(#FBE9E3,#3A2119);color:light-dark(#B0472A,#F2A88F)}
+:root:not([data-theme=light]) .taga{background:light-dark(#E3F2EA,#17332A);color:light-dark(#1E7A4C,#8FD9B0)}
+:root:not([data-theme=light]) .tagd{background:light-dark(#F0E8F8,#2C2140);color:light-dark(#6E44A0,#C7A8EE)}
+.pr{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px}
+.ipa{color:var(--brand);font-weight:500}.pron{color:var(--mute)}
+.dotsep{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.audio{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0 6px}
+.play{width:64px;height:64px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;box-shadow:0 10px 24px color-mix(in srgb,var(--brand) 35%,transparent);transition:transform .15s}
+.play:active{transform:scale(.94)}.play svg{width:28px;height:28px}
+.play.big{width:84px;height:84px;margin:22px auto 6px}.play.big svg{width:36px;height:36px}
+.slow{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:var(--surface2);color:var(--ink);font:600 13px var(--lat)}
+.slow svg{width:18px;height:18px}
+.reveal{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;padding:16px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mute);font-size:15px;min-height:72px;text-align:center}
+.reveal small{display:block;font-size:12px}
+.reveal svg{width:22px;height:22px}
+.reveal.open{border:1px solid transparent;background:var(--brand-soft);color:var(--ink);cursor:default}
+.reveal.open b{font-size:clamp(22px,5.5vw,28px);font-weight:700}
+.ex{margin-top:12px;background:var(--surface2);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;text-align:left;direction:ltr}
+.ex .en{font-size:17px;flex:1;font-style:italic}
+.ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--surface);color:var(--brand);display:inline-grid;place-items:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.ic svg{width:20px;height:20px}
+.acts{display:flex;gap:10px;margin-top:18px;justify-content:center;flex-wrap:wrap}
+.acts .btn{flex:1 1 140px}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:10px 18px;font-weight:600;background:var(--surface2);color:var(--ink);min-height:52px;line-height:1.2}
+.btn svg{width:18px;height:18px;display:none}
+.btn.pri{background:var(--brand);color:var(--brand-ink)}
+.btn.bad{background:var(--bad-soft);color:var(--bad)}
+.btn.ghost{background:none;border:1px solid var(--line)}
+.btn.wide{flex-basis:100%}
+.link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--mute);font-size:13.5px;min-height:36px}
+.link svg{width:16px;height:16px}
+.done-ic{width:64px;height:64px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:8px auto 12px}.done-ic svg{width:32px;height:32px}
+.h2{margin:0;font-size:22px}.sub-en{color:var(--mute)}
+.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(4px);opacity:.3}to{transform:none;opacity:1}}
+/* ---- stats ---- */
+#stats{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;margin-top:14px}
+.goal{display:grid;place-items:center;padding:14px;position:relative}
+.ring{width:130px;height:130px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--surface2);stroke-width:9}
+.ring-fg{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.25}
+.ring-txt b{font:700 26px var(--lat)}.ring-txt b small{font-size:14px;color:var(--mute)}
+.ring-txt span{font-size:12px;color:var(--mute)}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{padding:12px;text-align:center;display:grid;gap:1px}
+.mini b{font:700 22px var(--lat);color:var(--ink)}.mini span{font-size:12.5px;color:var(--mute)}.mini small{font-size:11px;color:var(--mute);opacity:.8}
+.mini.wide{grid-column:1/-1;text-align:start}
+.row2{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.row2 b{font-size:13px;color:var(--ink)}
+.bar{height:6px;background:var(--surface2);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+/* ---- lists ---- */
+.tools{margin-bottom:10px}
+.tools input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 16px 12px 44px;font-size:16px;min-height:48px;box-shadow:var(--shadow);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A4A1' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:20px;background-position:left 14px center}
 .list{display:grid;gap:8px}
-.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px}
-.item .w{font-size:20px;font-weight:600;text-align:left}
+.item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.item .w{font:600 19px var(--serif);text-align:left;direction:ltr}
+.item .tt{font:400 13px var(--lat);color:var(--brand);margin-inline-start:6px}
 .item .a{color:var(--mute);font-size:14px}
-.item .sp{background:var(--soft)}
-.item.done{border-inline-start:4px solid var(--good)}
-.item .tt{font-size:12px;color:var(--mute);direction:ltr;text-align:left}
-.more{display:block;margin:12px auto 0}
+.item.done{box-shadow:inset -3px 0 0 var(--good)}
+.more{display:flex;margin:14px auto 0}
 .empty{text-align:center;color:var(--mute);padding:28px}
-.phrase{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
-.phrase .en{font-size:19px;font-weight:600;text-align:left}
-.phrase .ar{color:var(--mute)}
-.phrase .acts{grid-row:1/3;grid-column:2;display:flex;gap:6px}
-.lesson{padding:clamp(18px,4vw,32px)}
-.formula{background:var(--blue2);color:#fff;border-radius:14px;padding:12px 16px;font-size:18px;text-align:center;margin:12px 0}
-.build{min-height:64px;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:12px}
-.bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:10px}
-.tok{background:var(--soft);border-radius:12px;padding:6px 14px;font-family:Fraunces,serif;font-size:18px;min-height:40px}
-.build .tok{background:var(--blue);color:#fff}
-.build.rtl,.bank.rtl{direction:rtl}.tok.ar{font-family:"Readex Pro",sans-serif;font-size:18px}
-.bi{display:block;font-size:11px;font-weight:400;opacity:.75;direction:ltr;line-height:1.2;font-family:"Readex Pro",sans-serif}
-.q{padding:clamp(20px,4vw,36px);text-align:center}
+.phrase{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.phrase .en{font-size:18px;font-weight:600;text-align:left;font-family:var(--serif)}
+.phrase .ar{color:var(--mute);font-size:15px}
+.phrase .acts{grid-row:1/3;grid-column:2;display:flex;gap:6px;margin:0}
+.phrase .ic{box-shadow:none;background:var(--surface2);border:0}
+.hid{filter:blur(7px);cursor:pointer;user-select:none}
+/* ---- grammar ---- */
+.lesson{padding:clamp(18px,4vw,30px)}
+.lesson h2{margin:0;font-size:22px}
+.formula{background:linear-gradient(135deg,#0B6E66,#073F3B);color:#fff;border-radius:14px;padding:14px 16px;font-size:19px;text-align:center;margin:14px 0;font-family:var(--serif)}
+.build{min-height:64px;border:1.5px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:12px;background:var(--surface2)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:12px}
+.build.rtl,.bank.rtl{direction:rtl}
+.tok{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 14px;font:500 18px var(--serif);min-height:42px;box-shadow:var(--shadow)}
+.tok.ar{font-family:var(--ar);font-size:17px}
+.build .tok{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+#lesson .nav,#quiz .nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#lesson .nav .btn,#quiz .nav .btn{min-height:48px;padding:8px 16px}
+/* ---- quiz ---- */
+.q{padding:clamp(18px,4vw,30px);text-align:center}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;gap:8px;flex-wrap:wrap}
+.mean{font-size:clamp(22px,5vw,28px);font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-.opts button{background:var(--soft);border-radius:16px;padding:14px;font-size:18px;font-weight:500;border:2px solid transparent}
-.opts button.r{border-color:var(--good);background:light-dark(#e3f7ee,#123a2c)}
-.opts button.x{border-color:var(--bad);background:light-dark(#fde8e8,#3d1618)}
-.set{padding:22px;display:grid;gap:18px}
-.set label{display:grid;gap:6px;font-weight:500}
-.set select,.set input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
-.set p,.small{margin:0;color:var(--mute);font-size:14px}
-.about{padding:24px;text-align:center;margin-top:16px;background:linear-gradient(160deg,var(--blue2),#14246f);color:#fff;border:0}
-.about h3{margin:0 0 6px;font-size:20px}.about p{margin:4px 0;opacity:.92}
-.about a{color:#fff}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 28px;line-height:1.8}
-footer a{color:inherit}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:9;max-width:90vw;text-align:center}
-.toast{visibility:hidden}.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
-.pop{animation:pop .35s ease}@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){.pop{animation:none}.toast{transition:none}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.phrase{grid-template-columns:minmax(0,1fr)}.phrase .acts{grid-row:auto;grid-column:auto}}
+.opts button{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px;font-size:17px;font-weight:500;min-height:60px}
+.opts button.en{font-family:var(--serif);font-size:19px}
+.opts button.r{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface));color:var(--good)}
+.opts button.x{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.score{font:700 64px var(--lat);color:var(--brand);margin-top:10px}.score small{font-size:26px;color:var(--mute)}
+/* ---- settings & signature ---- */
+.set{padding:8px 20px;display:grid}
+.set>label,.set>div{display:grid;gap:8px;font-weight:600;padding:16px 0;border-bottom:1px solid var(--line)}
+.set>*:last-child{border-bottom:0}
+.set select,.set input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);padding:0 12px;font-size:15px;font-weight:400}
+.set input[type=range]{padding:0;accent-color:var(--brand);background:none;border:0}
+.set p{margin:0;color:var(--mute);font-size:13.5px;font-weight:400}
+.set .btn{justify-self:start;min-height:46px}
+.sig{margin-top:16px;padding:22px;display:grid;gap:16px;background:linear-gradient(150deg,#0B6E66 0%,#073F3B 70%);color:#fff;border:0;position:relative;overflow:hidden}
+.sig::after{content:"";position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.sig .who{display:flex;align-items:center;gap:14px}
+.mono{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center;font:700 20px var(--serif);color:#E9C77A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);flex:none}
+.sig small{display:block;font-size:12px;opacity:.75}
+.sig b{display:block;font-size:18px;line-height:1.3}
+.sig .en{opacity:.85;font-size:15px}
+.contact{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.contact a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;padding:8px 14px;border-radius:12px;font:500 14px var(--lat);min-height:42px}
+.contact svg{width:17px;height:17px;color:#E9C77A}
+.sig .ver{font:500 12px var(--lat);opacity:.6;position:relative;z-index:1}
+footer.credit{max-width:760px;margin:28px auto 8px;padding:18px 16px 6px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--mute);font-size:13px}
+footer.credit .line{display:flex;align-items:center;gap:10px}
+footer.credit .mono{width:30px;height:30px;border-radius:9px;font-size:12px;background:var(--brand-soft);color:var(--brand);box-shadow:none}
+footer.credit b{color:var(--ink);font-weight:600}
+footer.credit .meta2{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;font:500 12.5px var(--lat)}
+footer.credit a{color:inherit;text-decoration:none}
+@media(min-width:960px){footer.credit{margin-inline:0}}
+.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;transition:.25s;z-index:40;max-width:90vw;text-align:center;font-size:14px}
+.toast.on{transform:translateX(-50%);opacity:1;visibility:visible}
+body[data-view=set] footer.credit{display:none}
+.ptitle .en,.greet .en,.set .bi,.sig .bi,#lesson>.en{text-align:right}
+.packs{display:grid;gap:6px;margin:4px 0 6px}.packs div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:400;padding:8px 12px;background:var(--surface2);border-radius:10px}.packs small{display:block;color:var(--mute);font:500 11.5px var(--lat)}.packs b{font:600 13px var(--lat);white-space:nowrap;align-self:center}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}*{transition:none!important}}
+@media(max-width:520px){#stats{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:auto 1fr;justify-items:start;gap:14px}.goal .ring{width:96px;height:96px}.ring-txt{position:static;place-content:start;text-align:start}
+ .opts{grid-template-columns:minmax(0,1fr)}.phrase{grid-template-columns:minmax(0,1fr)}.phrase .acts{grid-row:auto;grid-column:auto}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="row">
-    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="24" height="26" rx="5" fill="#fff" opacity=".35" transform="rotate(-8 19 22)"/><rect x="10" y="6" width="24" height="26" rx="5" fill="#fff"/><text x="22" y="25" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="16" fill="#2446d8">Aa</text><circle cx="31" cy="8" r="4" fill="#ff6b4a"/></svg>كلمة <span class="en" style="font-size:15px;opacity:.8">Kalima English</span></div>
-    <div class="pill" id="upd">جارٍ التحميل… · Loading…</div>
-  </div>
-  <h1 id="hello">برنامج مكثّف لتعلّم الإنجليزية الأمريكية</h1><div class="en" id="helloEn" style="max-width:900px;margin:4px auto 0;font-size:18px;opacity:.9">An intensive American English course</div>
-  <p id="sub">كلمات عامة، مصطلحات البرمجة وهندسة البرمجيات، محادثات، وتركيب الجملة.<br><span class="ltr" style="font-size:14px">General vocabulary, programming &amp; software engineering terms, conversations and sentence structure.</span></p>
-</header>
+<header class="appbar"><div class="in">
+  <div class="brand"><img class="logo" src="icon-192.png" alt=""><div><b>كلمة</b><small>Kalima English</small></div></div>
+  <div class="pill" id="upd">…</div>
+</div></header>
 
-<main>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-v="today" aria-selected="true">دراسة اليوم<span class="bi">Today</span></button>
-    <button role="tab" data-v="words">الكلمات<span class="bi">Words</span></button>
-    <button role="tab" data-v="conv">المحادثات<span class="bi">Conversations</span></button>
-    <button role="tab" data-v="gram">تركيب الجملة<span class="bi">Sentence structure</span></button>
-    <button role="tab" data-v="quiz">اختبار<span class="bi">Quiz</span></button>
-    <button role="tab" data-v="set">الإعدادات<span class="bi">Settings</span></button>
+<div class="wrap"><div class="layout">
+  <nav class="tabs" role="tablist" aria-label="التنقل · Navigation">
+    <button role="tab" data-v="today" aria-selected="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5"/></svg></span><span>اليوم<span class="bi">Today</span></span></button>
+    <button role="tab" data-v="words"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h12v4H6a2 2 0 0 1-2-2z"/></svg></span><span>الكلمات<span class="bi">Words</span></span></button>
+    <button role="tab" data-v="conv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>المحادثات<span class="bi">Conversations</span></span></button>
+    <button role="tab" data-v="gram"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span><span>الجمل<span class="bi">Sentence structure</span></span></button>
+    <button role="tab" data-v="quiz"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><span>اختبار<span class="bi">Quiz</span></span></button>
+    <button role="tab" data-v="set"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span>الإعدادات<span class="bi">Settings</span></span></button>
   </nav>
 
-  <section class="view on" id="v-today">
-    <div class="bar-top"><div class="seg" id="deckSeg"></div><span class="small" id="queueInfo"></span></div>
-    <div class="card flash" id="flash"><div class="empty">جارٍ تحميل الكلمات… · Loading words…</div></div>
-    <div class="stats" id="stats"></div>
-  </section>
+  <main>
+    <div class="ptitle"><h1 id="ptAr">دراسة اليوم</h1><span class="en" id="ptEn">Today's study</span></div>
 
-  <section class="view" id="v-words">
-    <div class="bar-top"><div class="seg" id="deckSeg2"></div></div>
-    <div class="tools"><input id="q" type="search" placeholder="ابحث بالإنجليزي أو العربي… · Search in English or Arabic" autocomplete="off"></div>
-    <div class="chips" id="posChips"></div>
-    <div class="chips" id="catChips"></div>
-    <div class="list" id="list"></div>
-    <button class="btn more" id="moreBtn" hidden>عرض المزيد · Show more</button>
-  </section>
+    <section class="view on" id="v-today">
+      <div class="greet"><div><h2 id="hello">…</h2><span class="en" id="helloEn"></span></div><span class="small" id="queueInfo"></span></div>
+      <div class="chips" id="deckSeg"></div>
+      <div class="card flash" id="flash"><div class="empty">جارٍ تحميل الكلمات… · Loading words…</div></div>
+      <div id="stats"></div>
+    </section>
 
-  <section class="view" id="v-conv">
-    <div class="bar-top"><div class="seg" id="convMode"><button data-m="read" class="on">قراءة واستماع<span class="bi">Read &amp; listen</span></button><button data-m="practice">تدرّب (أخفِ الإنجليزي)<span class="bi">Practice (hide English)</span></button></div></div>
-    <div class="chips" id="convChips"></div>
-    <div class="list" id="convList"></div>
-  </section>
+    <section class="view" id="v-words">
+      <div class="chips" id="deckSeg2"></div>
+      <div class="tools"><input id="q" type="search" placeholder="ابحث بالإنجليزي أو العربي · Search" autocomplete="off"></div>
+      <div class="chips" id="posChips"></div>
+      <div class="chips" id="catChips"></div>
+      <div class="list" id="list"></div>
+      <button class="btn more" id="moreBtn" hidden>عرض المزيد · Show more</button>
+    </section>
 
-  <section class="view" id="v-gram">
-    <div class="chips" id="gramChips"></div>
-    <div class="card lesson" id="lesson"></div>
-  </section>
+    <section class="view" id="v-conv">
+      <div class="seg" id="convMode"><button data-m="read" class="on">قراءة واستماع<span class="bi">Read &amp; listen</span></button><button data-m="practice">تدرّب (أخفِ الإنجليزي)<span class="bi">Practice (hide English)</span></button></div>
+      <div class="chips" id="convChips" style="margin-top:8px"></div>
+      <div class="list" id="convList"></div>
+    </section>
 
-  <section class="view" id="v-quiz">
-    <div class="card q" id="quiz"></div>
-  </section>
+    <section class="view" id="v-gram">
+      <div class="chips" id="gramChips"></div>
+      <div class="card lesson" id="lesson"></div>
+    </section>
 
-  <section class="view" id="v-set">
-    <div class="card set">
-      <label>هدف الكلمات الجديدة يومياً · Daily new-word goal
-        <select id="goal"><option>10</option><option>20</option><option>30</option><option>50</option><option>80</option></select>
-      </label>
-      <label>مستوى البداية في الكلمات العامة · Starting level
-        <select id="level"><option value="0">مبتدئ — من أول كلمة · Beginner — from word 1</option><option value="400">متوسط — تخطَّ أول 400 كلمة · Intermediate — skip 400</option><option value="900">فوق المتوسط — تخطَّ أول 900 · Upper-intermediate — skip 900</option><option value="1500">متقدم — تخطَّ أول 1500 · Advanced — skip 1500</option></select>
-      </label>
-      <p>الكلمات مرتبة حسب شيوعها في الإنجليزية الأمريكية؛ الكلمات المتخطّاة تبقى متاحة في تبويب «الكلمات» والاختبار.<br><span class="ltr">Words are ordered by frequency in American English; skipped words stay available in Words and Quiz.</span></p>
-      <label>سرعة النطق · Speech rate <span id="rateV" class="ltr"></span>
-        <input id="rate" type="range" min="0.5" max="1.2" step="0.05" style="padding:0">
-      </label>
-      <label>الصوت · Voice
-        <select id="voice"><option value="">تلقائي (إنجليزي أمريكي) · Auto (US English)</option></select>
-      </label>
-      <div>
-        <b>التحديثات من الإنترنت · Online updates</b>
-        <p id="updInfo" style="margin-top:4px"></p>
-        <div class="nav" style="justify-content:flex-start"><button class="btn pri" id="checkUpd">البحث عن تحديث الآن<span class="bi">Check for updates</span></button></div>
+    <section class="view" id="v-quiz">
+      <div class="card q" id="quiz"></div>
+    </section>
+
+    <section class="view" id="v-set">
+      <div class="card set">
+        <label><span>هدف الكلمات الجديدة يومياً<span class="bi">Daily new-word goal</span></span>
+          <select id="goal"><option>10</option><option>20</option><option>30</option><option>50</option><option>80</option></select>
+        </label>
+        <label><span>مستوى البداية في الكلمات العامة<span class="bi">Starting level</span></span>
+          <select id="level"><option value="0">مبتدئ — من أول كلمة · Beginner</option><option value="400">متوسط — تخطَّ أول 400 · Intermediate</option><option value="900">فوق المتوسط — تخطَّ أول 900 · Upper-intermediate</option><option value="1500">متقدم — تخطَّ أول 1500 · Advanced</option><option value="2800">متقدم جداً — تخطَّ أول 2800 · Expert</option></select>
+          <p>الكلمات مرتبة حسب شيوعها في الإنجليزية الأمريكية؛ المتخطّاة تبقى في «الكلمات» والاختبار.<br><span class="ltr">Words are ordered by frequency; skipped words stay available in Words and Quiz.</span></p>
+        </label>
+        <label><span class="row2" style="color:inherit;font-size:inherit"><span>سرعة النطق<span class="bi">Speech rate</span></span><span id="rateV" class="ltr" style="font-weight:500;color:var(--brand)"></span></span>
+          <input id="rate" type="range" min="0.5" max="1.2" step="0.05">
+        </label>
+        <label><span>الصوت<span class="bi">Voice</span></span>
+          <select id="voice"><option value="">تلقائي (إنجليزي أمريكي) · Auto (US English)</option></select>
+        </label>
+        <div>
+          <span>التحديثات من الإنترنت<span class="bi">Online updates</span></span>
+          <div id="updInfo" class="small" style="font-weight:400"></div>
+          <button class="btn pri" id="checkUpd">البحث عن تحديث الآن<span class="bi">Check for updates</span></button>
+        </div>
+        <div><button class="btn ghost" id="reset">مسح التقدّم والبدء من جديد<span class="bi">Reset progress</span></button></div>
       </div>
-      <button class="btn" id="reset">مسح التقدّم والبدء من جديد · Reset progress</button>
-    </div>
-    <div class="card about">
-      <h3>برمجة وتصميم: المهندس شاكر حسين (أبو راشد)</h3>
-      <p class="en" style="font-size:17px">Developed &amp; designed by Eng. Shakir Hussein (Abu Rashid)</p>
-      <p>جوال / Mobile: <span class="ltr">0550155368</span></p>
-      <p>البريد / Email: <a class="ltr" href="mailto:shukomn@gmail.com">shukomn@gmail.com</a></p>
-      <p class="small" style="color:#dfe5ff;margin-top:8px" id="verLine"></p>
-    </div>
-  </section>
-</main>
 
-<footer>
-  برمجة وتصميم: المهندس شاكر حسين (أبو راشد) — جوال <span class="ltr">0550155368</span> — <span class="ltr">shukomn@gmail.com</span><br>
-  <span class="ltr">Developed &amp; designed by Eng. Shakir Hussein (Abu Rashid) · 0550155368 · shukomn@gmail.com</span>
-</footer>
+      <div class="card sig">
+        <div class="who"><div class="mono">ش</div><div>
+          <small>برمجة وتصميم · Designed &amp; developed by</small>
+          <b>المهندس شاكر حسين (أبو راشد)</b>
+          <span class="en">Eng. Shakir Hussein (Abu Rashid)</span>
+        </div></div>
+        <div class="contact">
+          <a href="tel:0550155368"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="ltr">0550155368</span></a>
+          <a href="mailto:shukomn@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="ltr">shukomn@gmail.com</span></a>
+        </div>
+        <div class="ver" id="verLine"></div>
+      </div>
+    </section>
+
+    <footer class="credit">
+      <div class="line"><span class="mono">ش</span><span>برمجة وتصميم <b>المهندس شاكر حسين (أبو راشد)</b></span></div>
+      <span class="en" style="font-size:13.5px">Designed &amp; developed by Eng. Shakir Hussein (Abu Rashid)</span>
+      <div class="meta2"><a href="tel:0550155368">0550155368</a><span>·</span><a href="mailto:shukomn@gmail.com">shukomn@gmail.com</a></div>
+    </footer>
+  </main>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
@@ -219,7 +336,14 @@ if(S.day!==today()){if(S.lastDay&&S.lastDay<today()-DAY)S.streak=0;S.day=today()
 const INTERVALS=[0,1,3,7,14,30,60,120];
 
 const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2400)};
-const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const I={
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ skip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4 10 8-10 8V4zM19 5v14"/></svg>'};
+const ICON=I.play;const _unused='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
 /* ---------- Speech: Capacitor plugin on Android, Web Speech elsewhere ---------- */
 const capTTS=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
@@ -283,10 +407,10 @@ async function checkUpdates(manual){
 }
 function drawUpdInfo(){
   const t=S.lastCheck?new Date(S.lastCheck).toLocaleString("en-GB"):"لم يتم بعد · Not yet";
-  const packs=MAN.packs.map(p=>`${esc(p.title||p.id)}${p.title_en?" · "+esc(p.title_en):""}: ${p.count||"?"} (v${p.version})`).join(" · ");
-  $("#updInfo").innerHTML=`${packs}<br>آخر فحص للتحديثات · Last check: ${esc(t)}${(S.updateUrl||CFG.updateUrl)?"":"<br>رابط التحديثات غير مضبوط بعد · Update URL not set."}`;
-  $("#verLine").textContent=`Kalima v${CFG.appVersion}`;
+  $("#updInfo").innerHTML=`<span class="packs">${MAN.packs.map(p=>`<div><span>${esc(p.title||p.id)}<small>${esc(p.title_en||"")}</small></span><b>${(p.count||0).toLocaleString("en")} · v${p.version}</b></div>`).join("")}</span>آخر فحص · Last check: <span class="ltr">${esc(t)}</span>${(S.updateUrl||CFG.updateUrl)?"":"<br>رابط التحديثات غير مضبوط · Update URL not set"}`;
+  $("#verLine").textContent=`Kalima English · v${CFG.appVersion}`;
 }
+
 
 /* ---------- Decks ---------- */
 let DECKS={};
@@ -329,21 +453,25 @@ function drawToday(){
   const deck=DECKS[S.deck];
   $("#queueInfo").textContent=`المتبقي في الجلسة · Left in session: ${Math.max(0,s.q.length-s.i)}`;
   if(!x){
-    $("#flash").innerHTML=`<div class="word" style="font-size:44px">🎉</div><h2 style="margin:0">أنهيت جلسة اليوم</h2><div class="en" style="color:var(--mute)">Today's session is complete</div><p class="small">تعلّمت ${S.newToday} كلمة جديدة وراجعت ${S.revToday} كلمة.<br><span class="ltr">You learned ${S.newToday} new words and reviewed ${S.revToday}.</span></p>
-    <div class="nav"><button class="btn pri" id="moreNew">أضف ${S.goal} كلمات أخرى<span class="bi">Add ${S.goal} more words</span></button><button class="btn" data-go="quiz">اختبر نفسك<span class="bi">Test yourself</span></button></div>`;
+    $("#flash").innerHTML=`<div class="done-ic">${I.check}</div><h2 class="h2">أنهيت جلسة اليوم</h2><div class="en sub-en">Today's session is complete</div><p class="small">تعلّمت ${S.newToday} كلمة جديدة وراجعت ${S.revToday} كلمة.<br><span class="ltr">You learned ${S.newToday} new words and reviewed ${S.revToday}.</span></p>
+    <div class="acts"><button class="btn pri" id="moreNew">أضف ${S.goal} كلمات أخرى<span class="bi">Add ${S.goal} more words</span></button><button class="btn ghost" data-go="quiz">اختبر نفسك<span class="bi">Test yourself</span></button></div>`;
     $("#moreNew").onclick=()=>{S.newToday=Math.max(0,S.newToday-S.goal);session=null;save();drawToday()};
     drawStats();return;
   }
   const p=prog(x.k);
-  $("#flash").innerHTML=`<div class="meta"><span>${p?"مراجعة · Review":"كلمة جديدة · New word"} · ${s.i+1}/${s.q.length}</span>${posTag(x.t)}</div>
+  const cat=x.c&&DATA.tech&&S.deck==="tech"?`${esc(DATA.tech.cats[x.c]||"")} · ${esc((DATA.tech.cats_en||{})[x.c]||"")}`:esc(DECK_NAMES[S.deck]||"");
+  const pc=Math.round(s.i/Math.max(1,s.q.length)*100);
+  $("#flash").innerHTML=`<div class="fc-top"><span class="tag ${p?"rev":"new"}">${p?"مراجعة · Review":"جديدة · New"}</span><span class="fc-count ltr">${s.i+1} / ${s.q.length}</span></div>
+  <div class="fc-bar"><i style="width:${pc}%"></i></div>
+  <div class="fc-cat">${cat}</div>
   <div class="word en pop">${esc(x.w)}</div>
-  <div class="ipa">${esc(x.i||"")}</div>
-  <div class="pron">${esc(x.p||"")}</div>
-  <div><button class="say" data-say="${esc(x.w)}">${ICON} استمع · Listen</button><button class="say alt" data-say="${esc(x.w)}" data-slow="1">${ICON} ببطء · Slow</button></div>
-  <div class="mean ${hidden?"hid":""}" id="mean" title="اضغط لإظهار المعنى · Tap to show meaning">${esc(x.m)}</div>
-  ${x.e?`<div class="ex"><span class="en">${esc(x.e)}</span><button class="ic" data-say="${esc(x.e)}" aria-label="استمع للجملة · Listen to sentence">${ICON}</button></div>`:""}
-  ${x.c&&DATA.tech?`<p class="small" style="margin-top:10px">${esc(DATA.tech.cats[x.c]||"")}${DATA.tech.cats_en?" · "+esc(DATA.tech.cats_en[x.c]||""):""}</p>`:""}
-  <div class="nav">${hidden?`<button class="btn pri" id="reveal">أظهر المعنى<span class="bi">Show meaning</span></button>`:`<button class="btn no" id="again">لم أحفظها<span class="bi">Again</span></button><button class="btn ok" id="know">حفظتها ✓<span class="bi">Got it</span></button>`}${p?"":`<button class="btn" id="easy">أعرفها مسبقاً — لا تعرضها<span class="bi">I already know it</span></button>`}</div>`;
+  <div class="fc-pos">${posTag(x.t)}</div>
+  <div class="pr"><span class="ipa ltr">/${esc(x.i||"")}/</span><span class="dotsep"></span><span class="pron">${esc(x.p||"")}</span></div>
+  <div class="audio"><button class="play" data-say="${esc(x.w)}" aria-label="استمع · Listen">${I.play}</button><button class="slow" data-say="${esc(x.w)}" data-slow="1" aria-label="ببطء · Slow">${I.slow}<span>0.5×</span></button></div>
+  <button class="reveal ${hidden?"":"open"}" id="mean">${hidden?`${I.eye}<span>اضغط لإظهار المعنى<small class="ltr">Tap to reveal the meaning</small></span>`:`<b>${esc(x.m)}</b>`}</button>
+  ${x.e?`<div class="ex"><button class="ic" data-say="${esc(x.e)}" aria-label="استمع للجملة · Listen to sentence">${I.play}</button><span class="en">${esc(x.e)}</span></div>`:""}
+  <div class="acts">${hidden?`<button class="btn pri wide" id="reveal">أظهر المعنى<span class="bi">Show meaning</span></button>`:`<button class="btn bad" id="again">${I.x} لم أحفظها<span class="bi">Again</span></button><button class="btn pri" id="know">${I.check} حفظتها<span class="bi">Got it</span></button>`}</div>
+  ${p?"":`<button class="link" id="easy">${I.skip} أعرفها مسبقاً — لا تعرضها <span class="ltr">· I already know it</span></button>`}`;
   const rev=()=>{hidden=false;drawToday()};
   $("#mean").onclick=rev;const rb=$("#reveal");if(rb)rb.onclick=rev;
   const grade=ok=>{
@@ -361,9 +489,12 @@ function drawToday(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 function drawStats(){
   const deck=DECKS[S.deck]||[];const seen=deck.filter(x=>prog(x.k)).length;const m=deck.filter(x=>{const p=prog(x.k);return p&&p.b>=3}).length;
-  const pct=Math.min(100,Math.round(S.newToday/S.goal*100));
-  $("#stats").innerHTML=[[`${S.newToday}/${S.goal}`,"كلمات جديدة اليوم","New words today"],[S.revToday,"مراجعات اليوم","Reviews today"],[m,"كلمة متقنة","Mastered words"],[S.streak,"أيام متتالية","Day streak"]].map(([b,t,e])=>`<div class="stat"><b>${b}</b><small>${t}</small><span class="bi" style="color:var(--mute)">${e}</span></div>`).join("")+
-  `<div class="stat" style="grid-column:1/-1;text-align:start"><small>هدف اليوم · Today's goal</small><div class="bar"><i style="width:${pct}%"></i></div><small style="display:block;margin-top:10px">تقدّمك في · Progress in «${esc(DECK_NAMES[S.deck]||S.deck)}»: ${seen} / ${deck.length}</small><div class="bar"><i style="width:${deck.length?Math.round(seen/deck.length*100):0}%;background:var(--blue)"></i></div></div>`;
+  const pct=Math.min(100,Math.round(S.newToday/S.goal*100));const C=2*Math.PI*42;
+  const dp=deck.length?Math.round(seen/deck.length*100):0;
+  $("#stats").innerHTML=`<div class="goal card"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg>
+    <div class="ring-txt"><b class="ltr">${S.newToday}<small>/${S.goal}</small></b><span>هدف اليوم</span><span class="ltr">Daily goal</span></div></div>
+  <div class="minis">${[[S.revToday,"مراجعات اليوم","Reviews"],[m,"كلمة متقنة","Mastered"],[S.streak,"أيام متتالية","Day streak"]].map(([b,t,e])=>`<div class="mini card"><b class="ltr">${b}</b><span>${t}</span><small class="ltr">${e}</small></div>`).join("")}
+  <div class="mini card wide"><div class="row2"><span>التقدّم في القائمة · Deck progress</span><b class="ltr">${seen.toLocaleString("en")} / ${deck.length.toLocaleString("en")}</b></div><div class="bar"><i style="width:${dp}%"></i></div></div></div>`;
   $("#hello").textContent=S.newToday>=S.goal?"أحسنت! حققت هدف اليوم":`هدفك اليوم: ${S.goal-S.newToday} كلمة جديدة`;$("#helloEn").textContent=S.newToday>=S.goal?"Well done! You reached today's goal":`Today's goal: ${S.goal-S.newToday} new words`;
 }
 
@@ -483,11 +614,11 @@ function newQ(){
   if(Q.mode==="listen")setTimeout(()=>speak(x.w),250);
 }
 function drawQuiz(){
-  if(Q.n>=10){$("#quiz").innerHTML=`<div class="word en">${Q.score}/10</div><p>${Q.score>=8?"ممتاز! مستواك رائع · Excellent!":Q.score>=5?"جيد، واصل التدريب · Good, keep practicing":"راجع كلماتك وحاول مجدداً · Review your words and try again"}</p><button class="btn pri" id="again">اختبار جديد<span class="bi">New quiz</span></button>`;
+  if(Q.n>=10){$("#quiz").innerHTML=`<div class="score ltr">${Q.score}<small>/10</small></div><p>${Q.score>=8?"ممتاز! مستواك رائع · Excellent!":Q.score>=5?"جيد، واصل التدريب · Good, keep practicing":"راجع كلماتك وحاول مجدداً · Review your words and try again"}</p><button class="btn pri" id="again">اختبار جديد<span class="bi">New quiz</span></button>`;
     $("#again").onclick=()=>{Q.n=0;Q.score=0;newQ()};return}
   if(!Q.cur){newQ();return}
   const{x,opts}=Q.cur,m=Q.mode;
-  const prompt=m==="listen"?`<button class="say" id="qsay" style="margin-top:20px">${ICON} استمع للكلمة · Listen</button>`:m==="rev"?`<div class="mean" style="margin-top:22px">${esc(x.m)}</div>`:`<div class="word en">${esc(x.w)}</div>${posTag(x.t)}`;
+  const prompt=m==="listen"?`<button class="play big" id="qsay" aria-label="استمع · Listen">${I.play}</button><div class="small">استمع للكلمة · Listen to the word</div>`:m==="rev"?`<div class="mean" style="margin-top:22px">${esc(x.m)}</div>`:`<div class="word en">${esc(x.w)}</div>${posTag(x.t)}`;
   $("#quiz").innerHTML=`<div class="seg">${[["mean","اختر المعنى","Pick the meaning"],["rev","اختر الكلمة","Pick the word"],["listen","استماع","Listening"]].map(([k,v,e])=>`<button data-qm="${k}" class="${k===m?"on":""}">${v}<span class="bi">${e}</span></button>`).join("")}</div>
   <div class="seg" style="margin-top:8px">${[["learned","مما درسته","Studied words"],["all","من كل القائمة","Whole list"]].map(([k,v,e])=>`<button data-qs="${k}" class="${k===Q.src?"on":""}">${v}<span class="bi">${e}</span></button>`).join("")}</div>
   <div class="meta" style="margin-top:14px"><span>السؤال · Question ${Q.n+1}/10 · ${esc(DECK_NAMES[S.deck]||"")}</span><span>النتيجة · Score: ${Q.score}</span></div>
@@ -509,7 +640,8 @@ document.addEventListener("click",e=>{
 /* ---------- Tabs & settings ---------- */
 const views={today:drawToday,words:drawWords,conv:drawConv,gram:drawGram,quiz:()=>{Q.cur&&Q.n<10?drawQuiz():(Q.n>=10?drawQuiz():newQ())},set:drawUpdInfo};
 let cur="today";
-function show(v){if(!views[v])v="today";cur=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+const TITLES={today:["دراسة اليوم","Today's study"],words:["الكلمات","Words"],conv:["المحادثات","Conversations"],gram:["تركيب الجملة","Sentence structure"],quiz:["اختبار","Quiz"],set:["الإعدادات","Settings"]};
+function show(v){if(!views[v])v="today";cur=v;$("#ptAr").textContent=TITLES[v][0];$("#ptEn").textContent=TITLES[v][1];document.body.dataset.view=v;try{scrollTo({top:0})}catch(e){}document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="quiz")Q.cur=null,Q.n=0,Q.score=0;views[v]();try{history.replaceState(null,"","#"+v)}catch(e){}}
 const route=()=>views[cur]();
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
@@ -530,7 +662,7 @@ document.addEventListener("keydown",e=>{if(cur!=="today"||/INPUT|SELECT/.test(e.
 (async()=>{
   await loadData();rebuild();
   const total=Object.values(DECKS).reduce((n,d)=>n+d.length,0);
-  $("#upd").innerHTML=`${total.toLocaleString("en")} كلمة <span class="ltr">words</span> · ${DATA.conv?DATA.conv.items.length:0} عبارة <span class="ltr">phrases</span>`;
+  $("#upd").innerHTML=`<span class="ltr">${total.toLocaleString("en")}</span>&nbsp;كلمة · <span class="ltr">${DATA.conv?DATA.conv.items.length:0}</span>&nbsp;عبارة`;$("#upd").title=`${total} words · ${DATA.conv?DATA.conv.items.length:0} phrases`;
   show((location.hash||"").slice(1));drawUpdInfo();
   checkUpdates(false);setInterval(()=>checkUpdates(false),6*3600*1000);
   try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor&&!/claude|usercontent/.test(location.host))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
