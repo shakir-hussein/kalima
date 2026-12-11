@@ -4,5 +4,5 @@
 // مثال / Example: "https://USERNAME.github.io/kalima/data/"
 window.KALIMA_CONFIG = {
   updateUrl: "",
-  appVersion: "2.5.0"
+  appVersion: "2.5.1"
 };
