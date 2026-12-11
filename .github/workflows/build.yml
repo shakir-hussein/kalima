@@ -60,13 +60,30 @@ jobs:
           npx cap add android
           npx @capacitor/assets generate --android --iconBackgroundColor '#073F3B' --splashBackgroundColor '#073F3B'
           npx cap sync android
-      - name: Build APK
+      - name: Build APK (signed with the permanent key when available)
         working-directory: android
+        env:
+          KS_B64: ${{ secrets.KALIMA_KEYSTORE }}
+          KS_PASS: ${{ secrets.KALIMA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KALIMA_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KALIMA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
           mkdir -p ../out
-          cp app/build/outputs/apk/debug/app-debug.apk ../out/Kalima-English.apk
+          if [ -n "$KS_B64" ]; then
+            echo "Signing with the permanent Kalima key"
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/kalima.p12"
+            ./gradlew assembleRelease --no-daemon
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/kalima.p12" --ks-type PKCS12 --ks-pass env:KS_PASS --ks-key-alias "${KEY_ALIAS:-kalima}" --key-pass env:KEY_PASS --out ../out/Kalima-English.apk "$RUNNER_TEMP/aligned.apk"
+            "$BT/apksigner" verify --print-certs ../out/Kalima-English.apk | head -3
+            rm -f "$RUNNER_TEMP/kalima.p12"
+          else
+            echo "::warning::KALIMA_KEYSTORE secret not set — building a debug APK (cannot update over previous installs)"
+            ./gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk ../out/Kalima-English.apk
+          fi
       - uses: actions/upload-artifact@v4
         with: { name: Kalima-Android-APK, path: out/Kalima-English.apk }
       - if: startsWith(github.ref, 'refs/tags/')
