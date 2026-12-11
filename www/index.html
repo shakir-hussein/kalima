@@ -219,9 +219,24 @@ main{padding-top:18px;max-width:760px;margin-inline:auto}
 .contact .ltr{font:500 13.5px var(--lat);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sig-foot{display:flex;justify-content:center;width:100%;font-size:11.5px;opacity:.6;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;position:relative;gap:8px;flex-wrap:wrap}
 @media(max-width:380px){.contact{grid-template-columns:minmax(0,1fr)}}
+.bio{margin:0;font-size:14.5px;line-height:1.75;opacity:.92;max-width:460px;position:relative}
+.en-bio{font-size:13px;opacity:.7;margin-top:-6px;text-align:center}
+.company{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(233,199,122,.28);text-align:start;position:relative}
+.company img{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.company div{display:grid;line-height:1.35;min-width:0}
+.company small{font-size:11.5px;color:#E9C77A}
+.company b{font:700 17px var(--lat);letter-spacing:.01em;text-align:right}
+.company span{font-size:12px;opacity:.75}
+.stack{width:100%;max-width:420px;display:grid;gap:8px;position:relative}
+.stack-h{font-size:12px;opacity:.7}
+.techs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tech{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:500 12.5px var(--lat)}
+.tech i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.cr-co{display:inline-flex;justify-self:start;align-items:center;gap:6px;font:600 12px var(--lat);color:var(--gold);margin-top:3px}
+.cr-co img{width:16px;height:16px}
 footer.credit{max-width:760px;margin:30px auto 10px;display:grid;gap:10px}
 .cr-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.cr-card img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:2px;background:var(--surface);flex:none}
+.cr-card>img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:2px;background:var(--surface);flex:none}
 .cr-txt{display:grid;flex:1;line-height:1.35;min-width:0}
 .cr-txt small{font-size:11.5px;color:var(--mute)}
 .cr-txt b{font-size:15.5px}
@@ -323,6 +338,10 @@ body[data-view=set] footer.credit{display:none}
           <span class="en">Eng. Shakir Hussein <span class="nick">(Abu Rashid)</span></span>
           <span class="role">مهندس برمجيات &nbsp;·&nbsp; <span class="ltr">Software Engineer</span></span>
         </div>
+        <p class="bio">مهندس برمجيات Full-Stack، أبني الأنظمة المؤسسية وتطبيقات الويب والجوال بأسلوب Clean Architecture وDDD وCQRS، وأسعى لتقديم حلول برمجية احترافية للأفراد والشركات.</p>
+        <p class="bio en-bio ltr">Full-stack software engineer building enterprise systems, web and mobile apps with Clean Architecture, DDD and CQRS — delivering professional software solutions for individuals and businesses.</p>
+        <div class="company"><img src="bytecore.svg" alt="ByteCore Solutions" width="46" height="46"><div><small>المؤسس · <span class="ltr">Founder</span></small><b class="ltr">ByteCore Solutions</b><span>حلول برمجية للأفراد والشركات</span><span class="ltr" style="text-align:right">Software solutions for individuals &amp; businesses</span></div></div>
+        <div class="stack"><div class="stack-h">التقنيات واللغات · <span class="ltr">Tech stack</span></div><div class="techs ltr"><span class="tech"><i style="background:#9B4F96"></i>C#</span><span class="tech"><i style="background:#512BD4"></i>.NET</span><span class="tech"><i style="background:#E8B90A"></i>JavaScript</span><span class="tech"><i style="background:#3178C6"></i>TypeScript</span><span class="tech"><i style="background:#5B6B69"></i>SQL</span><span class="tech"><i style="background:#CC2927"></i>SQL Server</span><span class="tech"><i style="background:#26B5D6"></i>React</span><span class="tech"><i style="background:#1E8FB0"></i>React Native</span></div></div>
         <div class="contact">
           <a href="tel:0550155368"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small>اتصال · Call</small><span class="ltr">0550155368</span></span></a>
           <a href="mailto:shukomn@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>البريد · Email</small><span class="ltr">shukomn@gmail.com</span></span></a>
@@ -334,7 +353,7 @@ body[data-view=set] footer.credit{display:none}
     <footer class="credit">
       <div class="cr-card">
         <img src="developer.jpg" alt="" width="52" height="52">
-        <div class="cr-txt"><small>برمجة وتصميم &nbsp;·&nbsp; <span class="ltr">Designed &amp; developed by</span></small><b>المهندس شاكر حسين (أبو راشد)</b><span class="en">Eng. Shakir Hussein (Abu Rashid)</span></div>
+        <div class="cr-txt"><small>برمجة وتصميم &nbsp;·&nbsp; <span class="ltr">Designed &amp; developed by</span></small><b>المهندس شاكر حسين (أبو راشد)</b><span class="en">Eng. Shakir Hussein (Abu Rashid)</span><span class="cr-co"><img src="bytecore.svg" alt="" width="16" height="16"><span class="ltr">Founder, ByteCore Solutions</span></span></div>
       </div>
       <div class="cr-meta ltr"><a href="tel:0550155368">0550155368</a><i></i><a href="mailto:shukomn@gmail.com">shukomn@gmail.com</a></div><div class="cr-meta ltr" style="opacity:.8">© 2026 Kalima English</div>
     </footer>
