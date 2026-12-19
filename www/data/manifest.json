@@ -1,13 +1,13 @@
 {
  "app": "kalima",
- "updated": "2026-12-11",
+ "updated": "2026-12-19",
  "packs": [
   {
    "id": "general",
    "title": "الكلمات العامة",
    "file": "general.json",
-   "version": 3,
-   "count": 4939,
+   "version": 4,
+   "count": 6546,
    "title_en": "General words"
   },
   {
@@ -22,16 +22,16 @@
    "id": "conv",
    "title": "المحادثات",
    "file": "conv.json",
-   "version": 3,
-   "count": 283,
+   "version": 4,
+   "count": 490,
    "title_en": "Conversations"
   },
   {
    "id": "grammar",
    "title": "تركيب الجملة",
    "file": "grammar.json",
-   "version": 2,
-   "count": 18,
+   "version": 3,
+   "count": 28,
    "title_en": "Sentence structure"
   },
   {
